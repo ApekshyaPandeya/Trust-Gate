@@ -1,0 +1,21 @@
+No,Security_Check,Tools_Used,Workflow_Section,Endpoint_Or_Module
+1,Domain information and expiry,"WHOIS, Python",Domain Intelligence,tools/domain_info.py
+2,"DNS records (A, AAAA, MX, TXT, NS, CNAME)",DNSPython,Domain Intelligence,tools/dns_checker.py
+3,Subdomain discovery,Sublist3r / Subfinder,Domain Intelligence,tools/subdomain_checker.py
+4,IP address resolution,"Socket, DNSPython",Domain Intelligence,tools/ip_resolver.py
+5,Open port scanning,Nmap,Domain Intelligence,tools/port_scanner.py
+6,Running services and versions,Nmap,Domain Intelligence,tools/port_scanner.py
+7,SSL certificate validity,"Python SSL, OpenSSL",Website Assessment & SSL/TLS,tools/ssl_tls_checker.py
+8,SSL certificate expiry,"Python SSL, Cryptography",Website Assessment & SSL/TLS,tools/ssl_tls_checker.py
+9,TLS version and configuration,OpenSSL,Website Assessment & SSL/TLS,tools/ssl_tls_checker.py
+10,HTTPS enforcement,"Python, Requests",Website Assessment,tools/web_checker.py
+11,Security headers,Requests,Website Assessment,tools/web_checker.py
+12,Cookie security attributes,Requests,Website Assessment,tools/web_checker.py
+13,Directory listing exposure,Requests,Website Assessment,tools/web_checker.py
+17,Automatic security configuration fixes,"Flask, Python",Remediation,/remediation
+18,Guided remediation recommendations,Python,Remediation,tools/remediation_engine.py
+20,IP and domain threat intelligence validation,"Python, STIX 2.1",Threat Intelligence,tools/threat_intel.py
+21,Threat indicator confidence scoring,Python,Threat Intelligence,tools/threat_intel.py
+22,Trusted indicator allowlisting,"SQLite, Python",Threat Intelligence,database/db.py
+23,Threat intelligence sharing,TAXII 2.1,Threat Intelligence,/api/taxii/collections/trustgate/objects
+24,Security dashboard and reporting,"Flask, HTML, CSS, JavaScript",Overview & Reports,/overview & /history-reports

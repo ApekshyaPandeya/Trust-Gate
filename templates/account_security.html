@@ -1,0 +1,227 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Account Security — TrustGate{% endblock %}
+{% block breadcrumb %}Account security{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">TRUSTGATE / ACCOUNT CENTER</p>
+    <h1 class="page-title">Account security</h1>
+    <p class="page-subtitle">Update your password, configure two-factor authentication, and monitor active devices.</p>
+  </div>
+</div>
+
+<div class="two-col-grid">
+  <!-- Change Password -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Change password</h2>
+        <p class="card-desc">Re-hashed immediately with PBKDF2/scrypt in SQLite</p>
+      </div>
+      <span class="pill pill-accent">Credentials</span>
+    </div>
+
+    <form method="post" action="{{ url_for('account_security_password') }}" class="auth-form">
+      <div class="field">
+        <label for="current_password">Current password</label>
+        <input id="current_password" name="current_password" type="password" placeholder="Enter current password" required />
+      </div>
+
+      <div class="field">
+        <label for="new_password">New password</label>
+        <input
+          id="new_password"
+          name="new_password"
+          type="password"
+          minlength="8"
+          placeholder="At least 8 characters"
+          data-strength-target="pw-change-strength"
+          required
+        />
+        <div id="pw-change-strength" class="strength-bar-wrap">
+          <div class="strength-segments">
+            <span class="strength-seg"></span><span class="strength-seg"></span><span class="strength-seg"></span><span class="strength-seg"></span>
+          </div>
+          <span class="muted" style="font-size:11.5px;" data-strength-label>Enter 8+ characters</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="confirm_password">Confirm new password</label>
+        <input id="confirm_password" name="confirm_password" type="password" minlength="8" placeholder="Repeat new password" required />
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">Update password &rarr;</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2FA & Backup Codes -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Two-factor authentication (2FA)</h2>
+        <p class="card-desc">TOTP authenticator app and single-use backup codes</p>
+      </div>
+      {% if current_user.totp_enabled %}
+        <span class="pill pill-ok">Enabled</span>
+      {% else %}
+        <span class="pill pill-neutral">Disabled</span>
+      {% endif %}
+    </div>
+
+    {% if new_backup_codes %}
+      <div class="notice-box" style="margin-bottom:12px;">
+        <p class="eyebrow">SAVE RECOVERY CODES &middot; SHOWN ONCE</p>
+        <p class="card-desc" style="margin-bottom:8px;">Store these single-use backup codes safely in case you lose access to your authenticator.</p>
+        <div class="backup-codes-grid">
+          {% for code in new_backup_codes %}
+            <span>{{ code }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if current_user.totp_enabled %}
+      <p class="card-desc" style="margin-bottom:12px;">
+        Authenticator protection is active. Remaining single-use backup codes: <strong>{{ backup_codes_remaining }}</strong>.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <form method="post" action="{{ url_for('account_security_regenerate_backup_codes') }}">
+          <button type="submit" class="btn btn-secondary btn-sm">Regenerate backup codes</button>
+        </form>
+      </div>
+      <div class="divider-line"></div>
+      <form method="post" action="{{ url_for('account_security_2fa_disable') }}" class="auth-form" style="margin-top:12px;">
+        <div class="field">
+          <label for="disable_2fa_pw">Confirm password to disable 2FA</label>
+          <input id="disable_2fa_pw" name="password" type="password" required />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-destructive btn-sm">Disable 2FA</button>
+        </div>
+      </form>
+    {% elif pending_totp_secret %}
+      <div class="notice-box" style="margin-bottom:12px;">
+        <p class="eyebrow">AUTHENTICATOR SETUP</p>
+        <p class="card-desc" style="margin-bottom:8px;">Add this secret key to Google Authenticator, Authy, or Microsoft Authenticator:</p>
+        <p class="mono" style="margin:0 0 8px; font-size:13px; color:var(--accent-text); word-break:break-all;">{{ pending_totp_secret }}</p>
+        <p class="muted" style="font-size:11px; margin:0; word-break:break-all;">{{ otpauth_uri }}</p>
+      </div>
+      <form method="post" action="{{ url_for('account_security_2fa_enable') }}" class="auth-form">
+        <div class="field">
+          <label for="totp_code">Enter 6-digit verification code</label>
+          <input id="totp_code" name="totp_code" type="text" placeholder="123456" pattern="\d{6}" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Verify &amp; enable 2FA &rarr;</button>
+      </form>
+    {% else %}
+      <p class="card-desc" style="margin-bottom:14px;">
+        Protect your TrustGate workspace with time-based one-time passwords (RFC 6238 TOTP) and backup recovery codes.
+      </p>
+      <form method="post" action="{{ url_for('account_security_2fa_setup') }}">
+        <button type="submit" class="btn btn-primary">Set up authenticator &rarr;</button>
+      </form>
+    {% endif %}
+  </section>
+</div>
+
+<!-- Active Sessions -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Active devices &amp; sessions</h2>
+      <p class="card-desc">Sessions authenticated into your account</p>
+    </div>
+    <form method="post" action="{{ url_for('account_security_revoke_others') }}">
+      <button type="submit" class="btn btn-secondary btn-sm">End all other sessions</button>
+    </form>
+  </div>
+  {% if sessions %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Device</th>
+            <th>IP Address</th>
+            <th>Signed In</th>
+            <th>Last Activity</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sessions %}
+            <tr>
+              <td>
+                <strong>{{ s.device_label }}</strong>
+                {% if s.is_current %}<span class="pill pill-ok" style="margin-left:6px;">Current</span>{% endif %}
+              </td>
+              <td class="mono muted">{{ s.ip_address }}</td>
+              <td class="muted">{{ s.created_at }}</td>
+              <td class="muted">{{ s.last_seen_at }}</td>
+              <td>
+                {% if s.is_current %}
+                  <span class="muted" style="font-size:12px;">Active now</span>
+                {% else %}
+                  <form method="post" action="{{ url_for('account_security_revoke_session', session_id=s.id) }}">
+                    <button type="submit" class="btn btn-destructive btn-sm">End session</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="notice-box">No active tracked sessions found.</div>
+  {% endif %}
+</section>
+
+<!-- Login History -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Login history</h2>
+      <p class="card-desc">Recent authentication attempts for this account</p>
+    </div>
+    <span class="mono-tag">{{ login_history | length }} EVENTS</span>
+  </div>
+  {% if login_history %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Status</th>
+            <th>Identifier</th>
+            <th>IP Address</th>
+            <th>Client</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ev in login_history %}
+            <tr>
+              <td class="mono muted">{{ ev.created_at }}</td>
+              <td>
+                {% if ev.status == 'success' %}
+                  <span class="pill pill-ok">Success</span>
+                {% else %}
+                  <span class="pill pill-high">{{ ev.status }}</span>
+                {% endif %}
+              </td>
+              <td>{{ ev.identifier }}</td>
+              <td class="mono muted">{{ ev.ip_address }}</td>
+              <td class="muted">{{ ev.user_agent }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="notice-box">No login events recorded yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

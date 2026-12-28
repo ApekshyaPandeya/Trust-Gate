@@ -1,0 +1,70 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}History & Reports — TrustGate{% endblock %}
+{% block breadcrumb %}History & reports{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">07 / AUDIT ARCHIVE &amp; REPORTS</p>
+    <h1 class="page-title">History &amp; reports</h1>
+    <p class="page-subtitle">Browse all saved assessments, inspect detailed results, or open printable security reports.</p>
+  </div>
+  <a href="{{ url_for('assess_workspace') }}" class="btn btn-primary">+ Run new scan &rarr;</a>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Assessment history</h2>
+      <p class="card-desc">Filter saved Domain and Website scans stored in SQLite</p>
+    </div>
+    <input id="history-search-input" type="search" placeholder="Filter by target, workflow, or status..." style="max-width:290px; padding:8px 12px; border-radius:7px; border:1px solid var(--border); background:var(--bg); color:var(--text);" />
+  </div>
+
+  {% if scans %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Target</th>
+            <th>Workflow</th>
+            <th>Status</th>
+            <th>Findings (H / M)</th>
+            <th>Duration</th>
+            <th>Scanned At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in scans %}
+            <tr data-scan-row>
+              <td class="mono muted">#{{ s.id }}</td>
+              <td><strong>{{ s.domain }}</strong></td>
+              <td>
+                {% if s.assessment_type == 'web' %}
+                  <span class="pill pill-accent">Website</span>
+                {% else %}
+                  <span class="pill pill-neutral">Domain</span>
+                {% endif %}
+              </td>
+              <td><span class="pill pill-neutral">{{ s.expiry_state or 'Unavailable' }}</span></td>
+              <td class="mono">{{ s.findings_high }} / {{ s.findings_medium }}</td>
+              <td class="mono muted">{{ s.duration_ms }} ms</td>
+              <td class="muted">{{ s.scanned_at }}</td>
+              <td>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <a href="{{ url_for('assess_workspace', scan_id=s.id) }}" class="btn btn-secondary btn-sm">Inspect</a>
+                  <a href="{{ url_for('report_print', scan_id=s.id) }}" class="btn btn-primary btn-sm">Report</a>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="notice-box">No assessments saved yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

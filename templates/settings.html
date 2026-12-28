@@ -1,0 +1,177 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Settings — TrustGate{% endblock %}
+{% block breadcrumb %}Settings{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">TRUSTGATE / ACCOUNT CENTER</p>
+    <h1 class="page-title">Settings</h1>
+    <p class="page-subtitle">Manage your profile, workspace preferences and privacy.</p>
+  </div>
+</div>
+
+<div class="two-col-grid">
+  <section class="card">
+    <h2 style="margin:0 0 4px;">Profile</h2>
+    <p class="card-desc" style="margin-bottom:14px;">This information identifies you within your workspace.</p>
+
+    <form method="post" action="{{ url_for('settings_avatar') }}" enctype="multipart/form-data" class="setting-row" style="padding:0 0 12px;">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="avatar-circle">
+          {% if current_user.avatar_path %}
+            <img src="{{ url_for('static', filename=current_user.avatar_path) }}" alt="Profile photo" class="photo" />
+          {% else %}
+            <img src="{{ url_for('static', filename='assets/camera.svg') }}" alt="" width="20" height="20" />
+          {% endif %}
+        </div>
+        <div>
+          <strong>Profile picture</strong>
+          <span>{% if current_user.avatar_path %}Photo uploaded{% else %}No photo uploaded{% endif %}</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" style="max-width:190px; font-size:12px;" required />
+        <button type="submit" class="btn btn-secondary btn-sm">Upload</button>
+      </div>
+    </form>
+
+    <div class="divider-line"></div>
+
+    <form method="post" action="{{ url_for('settings_profile') }}" class="auth-form" style="margin-top:12px;">
+      <div class="field">
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" type="text" value="{{ current_user.full_name or current_user.username }}" required />
+      </div>
+
+      <div class="field">
+        <label for="email">
+          Work email
+          {% if current_user.email_verified %}
+            <span class="pill pill-ok" style="margin-left:6px;">Verified</span>
+          {% else %}
+            <a href="{{ url_for('verify_email') }}" class="pill pill-medium" style="margin-left:6px;">Verify email &rarr;</a>
+          {% endif %}
+        </label>
+        <input id="email" name="email" type="email" value="{{ current_user.email }}" required />
+      </div>
+
+      <div class="field">
+        <label for="job_title">Job title</label>
+        <input id="job_title" name="job_title" type="text" value="{{ current_user.job_title or 'Security Analyst' }}" />
+      </div>
+
+      <div>
+        <strong style="display:block; font-size:13px;">Workspace access</strong>
+        <span class="muted" style="font-size:12px;">TrustGate &middot; {{ current_user.username }} (Member)</span>
+      </div>
+
+      <div>
+        <button type="submit" class="btn btn-primary">Save changes &rarr;</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="stack-col">
+    <section class="card">
+      <h2 style="margin:0 0 4px;">Preferences</h2>
+      <p class="card-desc" style="margin-bottom:10px;">Control how TRUSTGATE looks and contacts you.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Appearance</strong>
+          <span>{{ 'Light mode selected' if active_theme == 'light' else 'Dark mode selected' }}</span>
+        </div>
+        <form method="post" action="{{ url_for('settings_theme') }}">
+          <button type="submit" class="btn btn-secondary btn-sm">
+            {{ 'Use dark' if active_theme == 'light' else 'Use light' }}
+          </button>
+        </form>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <form method="post" action="{{ url_for('settings_preferences') }}" style="margin-top:8px;">
+        <input type="hidden" name="theme" value="{{ active_theme }}" />
+        <label class="setting-row" style="cursor:pointer;">
+          <div>
+            <strong>Security alerts</strong>
+            <span>High and critical findings from scans</span>
+          </div>
+          <input type="checkbox" name="notify_alerts" {% if current_user.notify_alerts %}checked{% endif %} />
+        </label>
+        <label class="setting-row" style="cursor:pointer;">
+          <div>
+            <strong>Assessment report summaries</strong>
+            <span>Digest after domain and web runs</span>
+          </div>
+          <input type="checkbox" name="notify_reports" {% if current_user.notify_reports %}checked{% endif %} />
+        </label>
+        <label class="setting-row" style="cursor:pointer;">
+          <div>
+            <strong>Threat intelligence feed updates</strong>
+            <span>STIX/TAXII confidence &amp; allowlist notifications</span>
+          </div>
+          <input type="checkbox" name="notify_threat_feed" {% if current_user.notify_threat_feed %}checked{% endif %} />
+        </label>
+        <div style="margin-top:10px;">
+          <button type="submit" class="btn btn-secondary btn-sm">Save preferences</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px;">Privacy &amp; account actions</h2>
+      <p class="card-desc" style="margin-bottom:10px;">Manage password, 2FA, active sessions, or remove your account.</p>
+
+      <div class="setting-row">
+        <div>
+          <strong>Account security</strong>
+          <span>Password, 2FA and active sessions</span>
+        </div>
+        <a href="{{ url_for('account_security') }}" class="btn btn-secondary btn-sm">Manage</a>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Sign out</strong>
+          <span>End this browser session</span>
+        </div>
+        <form method="post" action="{{ url_for('logout') }}">
+          <button type="submit" class="btn btn-secondary btn-sm">Sign out</button>
+        </form>
+      </div>
+
+      <div class="divider-line"></div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Delete account</strong>
+          <span>Permanently remove your personal account and saved scans</span>
+        </div>
+        <button type="button" id="open-delete-modal" class="btn btn-destructive btn-sm">Delete</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="delete-account-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+  <div class="modal-box">
+    <p class="eyebrow" style="color:var(--danger);">PERMANENT ACTION</p>
+    <h2 id="delete-modal-title" style="margin:0;">Delete TrustGate account?</h2>
+    <p class="card-desc">This permanently removes your profile, sessions, allowlist entries, and assessment history. Enter your password to confirm.</p>
+    <form method="post" action="{{ url_for('settings_delete_account') }}" class="auth-form">
+      <div class="field">
+        <label for="delete-confirm-password">Current Password</label>
+        <input id="delete-confirm-password" name="confirm_password" type="password" required />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" id="close-delete-modal" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-destructive">Delete Account</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

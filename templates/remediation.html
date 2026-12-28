@@ -1,0 +1,86 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Remediation & Configuration Fixes — TrustGate{% endblock %}
+{% block breadcrumb %}Remediation{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">04 / AUTOMATIC CONFIG FIXES &amp; GUIDED REMEDIATION</p>
+    <h1 class="page-title">Remediation</h1>
+    <p class="page-subtitle">Generate automatic Flask/server security configurations and review guided remediation steps.</p>
+  </div>
+</div>
+
+<div class="two-col-grid">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Automatic security configuration fixes</h2>
+        <p class="card-desc">Tailored hardening output generated from your saved scan results</p>
+      </div>
+      <span class="mono-tag">Flask &middot; Nginx &middot; Apache</span>
+    </div>
+
+    <div class="setting-row" style="padding-top:0;">
+      <div>
+        <strong>TrustGate Flask Auto-Hardening Middleware</strong>
+        <span>Automatically sets X-Frame-Options, X-Content-Type-Options, Referrer-Policy &amp; Permissions-Policy</span>
+      </div>
+      <form method="post" action="{{ url_for('remediation_toggle_auto_headers') }}">
+        <button type="submit" class="btn {% if auto_headers_enabled %}btn-primary{% else %}btn-secondary{% endif %} btn-sm">
+          {{ 'Enabled' if auto_headers_enabled else 'Enable' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="divider-line"></div>
+
+    {% if recent_scans %}
+      <form method="get" action="{{ url_for('remediation') }}" style="display:flex; gap:8px; align-items:center; margin:12px 0;">
+        <label for="scan_id" class="muted" style="font-size:12px;">Target scan:</label>
+        <select id="scan_id" name="scan_id" onchange="this.form.submit()" style="padding:7px 10px; border-radius:7px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+          {% for s in recent_scans %}
+            <option value="{{ s.id }}" {% if s.id == selected_scan_id %}selected{% endif %}>
+              #{{ s.id }} · {{ s.domain }} ({{ s.assessment_type }})
+            </option>
+          {% endfor %}
+        </select>
+      </form>
+    {% endif %}
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <a href="{{ url_for('remediation_download', fmt='flask', scan_id=selected_scan_id) }}" class="btn btn-primary btn-sm">Download Flask Fix (.py)</a>
+      <a href="{{ url_for('remediation_download', fmt='nginx', scan_id=selected_scan_id) }}" class="btn btn-secondary btn-sm">Download Nginx (.conf)</a>
+      <a href="{{ url_for('remediation_download', fmt='apache', scan_id=selected_scan_id) }}" class="btn btn-secondary btn-sm">Download Apache (.htaccess)</a>
+    </div>
+
+    <pre class="code-block" style="max-height:320px;">{{ configs.flask }}</pre>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Guided remediation recommendations</h2>
+        <p class="card-desc">Actionable steps mapped to findings from your saved assessments</p>
+      </div>
+      <span class="mono-tag">{{ recommendations | length }} ITEMS</span>
+    </div>
+    {% if recommendations %}
+      <div class="findings-list">
+        {% for r in recommendations[:12] %}
+          <div class="finding-item">
+            <span class="pill pill-{{ r.severity }}">{{ r.category }} &middot; {{ r.severity | upper }}</span>
+            <div class="finding-text">
+              <strong>{{ r.title }}</strong>
+              <span class="mono">{{ r.target }}</span>
+              <span><strong>Guidance:</strong> {{ r.guidance }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="notice-box">No open findings to remediate. Run a Domain or Website assessment first.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

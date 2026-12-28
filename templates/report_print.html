@@ -1,0 +1,63 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Security Report #{{ report.scan_id }} — TrustGate{% endblock %}
+{% block breadcrumb %}Report #{{ report.scan_id }}{% endblock %}
+
+{% block content %}
+<div class="page-intro-row no-print">
+  <div>
+    <p class="eyebrow">EXECUTIVE ASSESSMENT REPORT</p>
+    <h1 class="page-title">{{ report.domain }}</h1>
+    <p class="page-subtitle">Scanned {{ report.scanned_at }} &middot; Duration {{ report.duration_ms }} ms &middot; Workflow: {{ report.assessment_type | default('domain') | upper }}</p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <button type="button" onclick="window.print()" class="btn btn-primary">Print / Save PDF</button>
+    <a href="{{ url_for('history_reports') }}" class="btn btn-secondary">Back to History</a>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Executive Summary</h2>
+    <span class="mono-tag">REPORT #{{ report.scan_id }}</span>
+  </div>
+  <div class="kv-grid">
+    <div class="kv-box">
+      <span class="kv-label">Target</span>
+      <span class="kv-val">{{ report.domain }}</span>
+    </div>
+    <div class="kv-box">
+      <span class="kv-label">Scanned At</span>
+      <span class="kv-val">{{ report.scanned_at }}</span>
+    </div>
+    <div class="kv-box">
+      <span class="kv-label">Tools Completed</span>
+      <span class="kv-val">{{ report.summary.tools_completed }} / {{ report.summary.tools_total }}</span>
+    </div>
+    <div class="kv-box">
+      <span class="kv-label">Total Findings</span>
+      <span class="kv-val">{{ report.findings | length }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Findings &amp; Remediation Guidance</h2>
+  </div>
+  {% if report.findings %}
+    <div class="findings-list">
+      {% for f in report.findings %}
+        <div class="finding-item">
+          <span class="pill pill-{{ f.severity }}">{{ f.category }} &middot; {{ f.severity | upper }}</span>
+          <div class="finding-text">
+            <strong>{{ f.title }}</strong>
+            <span>{{ f.detail }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No findings recorded.</p>
+  {% endif %}
+</section>
+{% endblock %}

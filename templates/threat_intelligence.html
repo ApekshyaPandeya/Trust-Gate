@@ -1,0 +1,120 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Threat Intelligence — TrustGate{% endblock %}
+{% block breadcrumb %}Threat intelligence{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">06 / STIX 2.1 · CONFIDENCE SCORING · TAXII 2.1</p>
+    <h1 class="page-title">Threat intelligence</h1>
+    <p class="page-subtitle">Validate IP and domain indicators against the SQLite allowlist, score confidence, and generate STIX 2.1 / TAXII 2.1 bundles.</p>
+  </div>
+  <a href="{{ url_for('api_taxii_collection') }}" target="_blank" class="btn btn-secondary">View TAXII 2.1 Collection &nearr;</a>
+</div>
+
+<div class="two-col-grid">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Indicator trust evaluation</h2>
+        <p class="card-desc">Compute confidence score (0–100) and generate a STIX 2.1 indicator</p>
+      </div>
+      <span class="mono-tag">STIX 2.1</span>
+    </div>
+
+    <form id="ti-evaluate-form" class="auth-form">
+      <div class="field">
+        <label for="ti-indicator">IP Address or Domain Indicator</label>
+        <input id="ti-indicator" type="text" placeholder="e.g. 203.0.113.45 or suspicious.example" required />
+      </div>
+      <div class="two-col-grid">
+        <div class="field">
+          <label for="ti-evidence">Corroborating Signals</label>
+          <input id="ti-evidence" type="number" min="1" max="10" value="3" />
+        </div>
+        <div class="field">
+          <label for="ti-severity">Severity Signal</label>
+          <select id="ti-severity">
+            <option value="critical">Critical</option>
+            <option value="high" selected>High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Evaluate &amp; Build STIX 2.1 &rarr;</button>
+    </form>
+
+    <div id="ti-error" class="flash flash-error hidden" style="margin-top:12px;"></div>
+
+    <div id="ti-result-box" class="hidden" style="margin-top:14px;">
+      <div class="divider-line"></div>
+      <div class="setting-row" style="margin-top:8px;">
+        <div>
+          <strong>TrustGate Confidence Score: <span id="ti-score-val">—</span></strong>
+          <span id="ti-reason-text">—</span>
+        </div>
+        <span id="ti-decision-pill" class="pill pill-neutral">—</span>
+      </div>
+      <pre id="ti-stix-json" class="code-block" style="margin-top:8px; max-height:280px;"></pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Trusted indicator allowlist</h2>
+        <p class="card-desc">Protected IPs &amp; domains in SQLite that TrustGate rejects from auto-blocking</p>
+      </div>
+      <span class="mono-tag">{{ allowlist | length }} PROTECTED</span>
+    </div>
+
+    <form method="post" action="{{ url_for('api_allowlist_add') }}" class="auth-form" style="margin-bottom:14px;">
+      <div class="two-col-grid">
+        <div class="field">
+          <label for="allow-ind">Indicator (IP or Domain)</label>
+          <input id="allow-ind" name="indicator" type="text" placeholder="e.g. 127.0.0.1 or heraldcollege.edu.np" required />
+        </div>
+        <div class="field">
+          <label for="allow-reason">Reason</label>
+          <input id="allow-reason" name="reason" type="text" placeholder="e.g. Lab gateway / Primary server" />
+        </div>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-secondary btn-sm">+ Add to allowlist</button>
+      </div>
+    </form>
+
+    {% if allowlist %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Type</th>
+              <th>Reason</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in allowlist %}
+              <tr>
+                <td class="mono"><strong>{{ e.indicator }}</strong></td>
+                <td><span class="pill pill-neutral">{{ e.indicator_type }}</span></td>
+                <td class="muted">{{ e.reason or 'Trusted asset' }}</td>
+                <td>
+                  <form method="post" action="{{ url_for('api_allowlist_delete', entry_id=e.id) }}">
+                    <button type="submit" class="btn btn-destructive btn-sm">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="notice-box">No allowlisted indicators yet. Add your gateway IP or core domain above.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

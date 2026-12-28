@@ -1,0 +1,36 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Email Verification — TrustGate{% endblock %}
+{% block breadcrumb %}Email verification{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">ACCOUNT VERIFICATION / TRUSTGATE</p>
+    <h1 class="page-title">Email verification</h1>
+    <p class="page-subtitle">Confirm ownership of {{ current_user.email }}.</p>
+  </div>
+</div>
+
+<section class="card" style="max-width:560px;">
+  {% if current_user.email_verified %}
+    <span class="pill pill-ok">Verified</span>
+    <p style="margin:12px 0 16px;">Your email address <strong>{{ current_user.email }}</strong> is verified.</p>
+    <a href="{{ url_for('settings') }}" class="btn btn-secondary">Back to Settings</a>
+  {% else %}
+    <p class="card-desc" style="margin-bottom:12px;">
+      Local demo verification code for <strong>{{ current_user.email }}</strong>:
+      <code>{{ demo_code }}</code>
+    </p>
+    <form method="post" action="{{ url_for('verify_email') }}" class="auth-form">
+      <div class="field">
+        <label for="code">6-Digit Verification Code</label>
+        <input id="code" name="code" type="text" placeholder="Enter 6-digit code" required autofocus />
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn-primary">Verify email &rarr;</button>
+        <a href="{{ url_for('settings') }}" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

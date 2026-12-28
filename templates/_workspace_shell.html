@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ active_theme or 'dark' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}TrustGate{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="workspace-shell">
+    <aside id="workspace-sidebar" class="sidebar" aria-label="Workspace navigation">
+      <a href="{{ url_for('landing') }}" class="brand-link">
+        <img src="{{ url_for('static', filename='assets/gate-mark.svg') }}" alt="" class="brand-mark" width="23" height="23" />
+        <span class="brand-wordmark">TRUSTGATE</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="workspace-switcher">
+        <strong>{{ current_user.display_name if current_user else 'TrustGate' }}</strong>
+        <span>SECURITY WORKSPACE</span>
+      </div>
+
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('overview') }}" class="side-link {% if active_nav == 'overview' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-overview.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Overview</span>
+        </a>
+        <a href="{{ url_for('domain_intelligence') }}" class="side-link {% if active_nav == 'domain' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-domain.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Domain intelligence</span>
+        </a>
+        <a href="{{ url_for('website_assessment') }}" class="side-link {% if active_nav == 'website' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-website.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Website assessment</span>
+        </a>
+        <a href="{{ url_for('remediation') }}" class="side-link {% if active_nav == 'remediation' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-remediation.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Remediation</span>
+        </a>
+        <a href="{{ url_for('threat_intelligence') }}" class="side-link {% if active_nav == 'threat' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-threat.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Threat intelligence</span>
+        </a>
+        <a href="{{ url_for('history_reports') }}" class="side-link {% if active_nav == 'history' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-history.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>History &amp; reports</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="nav-section-label">ACCOUNT</div>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('settings') }}" class="side-link {% if active_nav == 'settings' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-settings.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Settings</span>
+        </a>
+        <a href="{{ url_for('account_security') }}" class="side-link {% if active_nav == 'security' %}active{% endif %}">
+          <img src="{{ url_for('static', filename='assets/nav-security.svg') }}" alt="" class="side-glyph" width="18" height="18" />
+          <span>Account security</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <span>WORKSPACE ONLINE</span>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="workspace-topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation">Menu</button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">TrustGate</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">{% block breadcrumb %}Overview{% endblock %}</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="telemetry-badge">
+            <span class="status-dot"></span>
+            LIVE SQLITE DATA
+          </span>
+          {% if current_user %}
+            <a href="{{ url_for('settings') }}" class="btn btn-secondary btn-sm">
+              {{ current_user.display_name }} &nearr;
+            </a>
+            <form method="post" action="{{ url_for('logout') }}" style="margin: 0;">
+              <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
+            </form>
+          {% endif %}
+        </div>
+      </header>
+
+      <main class="workspace-content {% block main_classes %}{% endblock %}" {% block main_attrs %}{% endblock %}>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack">
+              {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

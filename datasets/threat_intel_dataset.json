@@ -1,0 +1,51 @@
+{
+  "dataset_name": "TrustGate Threat Intelligence & Allowlist Evaluation Dataset",
+  "spec_version": "STIX 2.1 / TAXII 2.1",
+  "allowlist_seed": [
+    {
+      "indicator": "127.0.0.1",
+      "indicator_type": "ipv4-addr",
+      "reason": "Local lab loopback gateway — must never be blocked"
+    },
+    {
+      "indicator": "heraldcollege.edu.np",
+      "indicator_type": "domain-name",
+      "reason": "Trusted academic domain"
+    },
+    {
+      "indicator": "192.168.1.1",
+      "indicator_type": "ipv4-addr",
+      "reason": "Private lab gateway router"
+    }
+  ],
+  "test_indicators": [
+    {
+      "indicator": "93.184.216.34",
+      "indicator_type": "ipv4-addr",
+      "evidence_count": 4,
+      "severity_hint": "critical",
+      "expected_decision": "ACCEPTED_SHAREABLE"
+    },
+    {
+      "indicator": "127.0.0.1",
+      "indicator_type": "ipv4-addr",
+      "evidence_count": 5,
+      "severity_hint": "critical",
+      "expected_decision": "REJECTED_ALLOWLISTED"
+    },
+    {
+      "indicator": "suspicious-login.example",
+      "indicator_type": "domain-name",
+      "evidence_count": 3,
+      "severity_hint": "high",
+      "expected_decision": "ACCEPTED_SHAREABLE"
+    },
+    {
+      "indicator": "10.0.0.5",
+      "indicator_type": "ipv4-addr",
+      "evidence_count": 2,
+      "severity_hint": "medium",
+      "expected_decision": "LOW_CONFIDENCE"
+    }
+  ]
+}

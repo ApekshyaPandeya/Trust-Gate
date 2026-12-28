@@ -1,0 +1,213 @@
+{% extends "_workspace_shell.html" %}
+{% block title %}Security Assessment Overview — TrustGate{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+
+{% block content %}
+<div class="page-intro-row">
+  <div>
+    <p class="eyebrow">01 / COMMAND CENTER</p>
+    <h1 class="page-title">Security overview</h1>
+    <p class="page-subtitle">
+      <span class="sr-only">Security Assessment Overview — </span>
+      Real external exposure metrics aggregated from your saved SQLite assessments.
+      {% if stats.last_scan_at %}Last scan: <strong>{{ stats.last_scan_at }}</strong>{% endif %}
+    </p>
+  </div>
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <a href="{{ url_for('assess_workspace', mode='domain') }}" class="btn btn-primary">+ New assessment &rarr;</a>
+    <a href="{{ url_for('remediation') }}" class="btn btn-secondary">Remediation &amp; fixes</a>
+  </div>
+</div>
+
+<section class="kpi-grid">
+  <article class="kpi-card">
+    <span class="kpi-label">Total Assessments</span>
+    <strong class="kpi-value">{{ stats.total_scans }}</strong>
+    <span class="kpi-sub">Domain: {{ stats.domain_scans_count }} &middot; Web: {{ stats.web_scans_count }}</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Open Findings</span>
+    <strong class="kpi-value warn">{{ stats.open_findings_count }}</strong>
+    <span class="kpi-sub">{{ stats.high_or_critical_count }} high or critical</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Unique Targets</span>
+    <strong class="kpi-value">{{ stats.unique_targets }}</strong>
+    <span class="kpi-sub">Assessed domains &amp; web URLs</span>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-label">Discovered Assets</span>
+    <strong class="kpi-value accent">{{ stats.total_subdomains }}</strong>
+    <span class="kpi-sub">{{ stats.total_dns_records }} DNS &middot; {{ stats.total_ips }} IPs</span>
+  </article>
+</section>
+
+<section class="analytics-grid">
+  <article class="card">
+    <div class="card-header">
+      <h2>Exposure trend</h2>
+      <span class="mono-tag">{{ stats.trend_series | length }} RECORDED DAY(S)</span>
+    </div>
+    <div class="chart-wrap">
+      {% if stats.trend_series %}
+        {% set max_val = namespace(v=4) %}
+        {% for pt in stats.trend_series %}
+          {% if pt.findings > max_val.v %}{% set max_val.v = pt.findings %}{% endif %}
+          {% if pt.scans > max_val.v %}{% set max_val.v = pt.scans %}{% endif %}
+        {% endfor %}
+        {% set count = stats.trend_series | length %}
+        <svg viewBox="0 0 600 165" class="trend-svg" role="img" aria-label="Exposure findings trend">
+          <line x1="34" y1="20" x2="584" y2="20" stroke="#34392d" stroke-width="1" />
+          <line x1="34" y1="60" x2="584" y2="60" stroke="#34392d" stroke-width="1" />
+          <line x1="34" y1="100" x2="584" y2="100" stroke="#34392d" stroke-width="1" />
+          <line x1="34" y1="140" x2="584" y2="140" stroke="#34392d" stroke-width="1" />
+          <text x="6" y="24" fill="#a6ad99" font-size="9" font-family="IBM Plex Mono">{{ max_val.v }}</text>
+          <text x="6" y="64" fill="#a6ad99" font-size="9" font-family="IBM Plex Mono">{{ (max_val.v * 0.66) | round | int }}</text>
+          <text x="6" y="104" fill="#a6ad99" font-size="9" font-family="IBM Plex Mono">{{ (max_val.v * 0.33) | round | int }}</text>
+          <text x="6" y="144" fill="#a6ad99" font-size="9" font-family="IBM Plex Mono">0</text>
+          {% set pts = namespace(line='', area='34,140 ') %}
+          {% for pt in stats.trend_series %}
+            {% set x = 44 if count == 1 else (44 + (loop.index0 * 530 / (count - 1))) | round(1) %}
+            {% set y = (140 - (pt.findings / max_val.v) * 116) | round(1) %}
+            {% set pts.line = pts.line ~ x ~ ',' ~ y ~ ' ' %}
+            {% set pts.area = pts.area ~ x ~ ',' ~ y ~ ' ' %}
+          {% endfor %}
+          {% set last_x = 44 if count == 1 else 574 %}
+          <polygon points="{{ pts.area }}{{ last_x }},140" fill="rgba(212,239,130,0.12)" />
+          <polyline fill="none" stroke="#d4ef82" stroke-width="2" points="{{ pts.line }}" />
+          {% for pt in stats.trend_series %}
+            {% set x = 44 if count == 1 else (44 + (loop.index0 * 530 / (count - 1))) | round(1) %}
+            {% set y = (140 - (pt.findings / max_val.v) * 116) | round(1) %}
+            <circle cx="{{ x }}" cy="{{ y }}" r="3.5" fill="#d4ef82" />
+            {% if loop.first or loop.last or loop.index0 % 3 == 0 %}
+              <text x="{{ x }}" y="158" fill="#a6ad99" font-size="9" text-anchor="middle" font-family="IBM Plex Mono">{{ pt.scan_date[5:] }}</text>
+            {% endif %}
+          {% endfor %}
+        </svg>
+      {% else %}
+        <div class="notice-box">No scan trend recorded yet. Run your first Domain or Website assessment to populate this chart.</div>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <h2>Findings by severity</h2>
+      <span class="mono-tag">{{ stats.open_findings_count }} OPEN</span>
+    </div>
+    {% set sb = stats.severity_breakdown %}
+    {% set denom = [sb.critical, sb.high, sb.medium, sb.low, 1] | max %}
+    <div class="severity-bars">
+      <div class="sev-row">
+        <span class="sev-name">Critical</span>
+        <div class="sev-track"><div class="sev-fill critical" style="width:{{ ((sb.critical / denom) * 100) | round }}%;"></div></div>
+        <span class="sev-count">{{ sb.critical }}</span>
+      </div>
+      <div class="sev-row">
+        <span class="sev-name">High</span>
+        <div class="sev-track"><div class="sev-fill high" style="width:{{ ((sb.high / denom) * 100) | round }}%;"></div></div>
+        <span class="sev-count">{{ sb.high }}</span>
+      </div>
+      <div class="sev-row">
+        <span class="sev-name">Medium</span>
+        <div class="sev-track"><div class="sev-fill medium" style="width:{{ ((sb.medium / denom) * 100) | round }}%;"></div></div>
+        <span class="sev-count">{{ sb.medium }}</span>
+      </div>
+      <div class="sev-row">
+        <span class="sev-name">Low</span>
+        <div class="sev-track"><div class="sev-fill low" style="width:{{ ((sb.low / denom) * 100) | round }}%;"></div></div>
+        <span class="sev-count">{{ sb.low }}</span>
+      </div>
+    </div>
+    <p class="mono-tag" style="color:var(--accent-text); margin:16px 0 0;">
+      DNS RECORDS: {{ stats.total_dns_records }} &middot; SUBDOMAINS: {{ stats.total_subdomains }} &middot; IPS: {{ stats.total_ips }}
+    </p>
+  </article>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Recent findings</h2>
+      <p class="card-desc">Highest priority issues collected from your saved SQLite scans</p>
+    </div>
+    <span class="mono-tag">{{ stats.recent_findings | length }} SHOWN</span>
+  </div>
+  {% if stats.recent_findings %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finding</th>
+            <th>Asset</th>
+            <th>First Seen</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in stats.recent_findings %}
+            <tr>
+              <td><a href="{{ url_for('assess_workspace', scan_id=f.scan_id) }}" style="font-weight:600;">{{ f.title }}</a></td>
+              <td class="mono muted">{{ f.target }}</td>
+              <td class="muted">{{ f.scanned_at }}</td>
+              <td><span class="pill pill-{{ f.severity }}">{{ f.severity | upper }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="notice-box">No open findings yet. Start an assessment to evaluate a domain or web application.</div>
+  {% endif %}
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Recent saved assessments</h2>
+      <p class="card-desc">Open any completed scan to review all collected technical evidence</p>
+    </div>
+    <a href="{{ url_for('history_reports') }}" style="font-size:12.5px; font-weight:600;">Open history &nearr;</a>
+  </div>
+  {% if recent_scans %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Target</th>
+            <th>Workflow</th>
+            <th>Status</th>
+            <th>DNS / Sub / IP</th>
+            <th>Findings (H / M)</th>
+            <th>Scanned At</th>
+            <th>Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for scan in recent_scans %}
+            <tr>
+              <td><strong>{{ scan.domain }}</strong></td>
+              <td>
+                {% if scan.assessment_type == 'web' %}
+                  <span class="pill pill-accent">Website</span>
+                {% else %}
+                  <span class="pill pill-neutral">Domain</span>
+                {% endif %}
+              </td>
+              <td><span class="pill pill-neutral">{{ scan.expiry_state or 'Unavailable' }}</span></td>
+              <td class="mono muted">{{ scan.dns_records_count }} / {{ scan.subdomains_count }} / {{ scan.ip_addresses_count }}</td>
+              <td class="mono">{{ scan.findings_high }} / {{ scan.findings_medium }}</td>
+              <td class="muted">{{ scan.scanned_at }}</td>
+              <td>
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('assess_workspace', scan_id=scan.id) }}">Open Report</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="notice-box">You have not run any assessments yet. Click <strong>+ New assessment</strong> above to start.</div>
+  {% endif %}
+</section>
+{% endblock %}

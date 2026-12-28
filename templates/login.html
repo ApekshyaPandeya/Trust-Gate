@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ active_theme or 'dark' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TrustGate</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="auth-split">
+    <section class="auth-left">
+      <div class="auth-topbar">
+        <a href="{{ url_for('landing') }}" class="brand-link">
+          <img src="{{ url_for('static', filename='assets/gate-mark.svg') }}" alt="" class="brand-mark" width="24" height="24" />
+          <span class="brand-wordmark">TRUSTGATE</span>
+        </a>
+        <a href="{{ url_for('landing') }}" style="font-size:13px; font-weight:600; color:var(--muted);">Back to homepage &nearr;</a>
+      </div>
+
+      <div class="auth-center">
+        <div class="auth-card">
+          <div>
+            <p class="eyebrow">SECURE ACCESS / TRUSTGATE</p>
+            <h1>{% if require_2fa %}Verify two-factor code{% else %}Welcome back{% endif %}</h1>
+            <p class="card-desc">
+              {% if require_2fa %}
+                Enter the 6-digit code from your authenticator app or a single-use backup code.
+              {% else %}
+                Sign in to your TRUSTGATE workspace.
+              {% endif %}
+            </p>
+          </div>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="flash-stack">
+                {% for category, message in messages %}
+                  <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form method="post" action="{{ url_for('login') }}" class="auth-form">
+            {% if next_url %}
+              <input type="hidden" name="next" value="{{ next_url }}" />
+            {% endif %}
+
+            {% if require_2fa %}
+              <div class="field">
+                <label for="otp_code">Authenticator or Backup Code</label>
+                <input
+                  id="otp_code"
+                  name="otp_code"
+                  type="text"
+                  placeholder="123456 or TG-XXXX-XXXX"
+                  required
+                  autofocus
+                />
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Verify &amp; Sign In &rarr;</button>
+              <a href="{{ url_for('login') }}" class="btn btn-secondary btn-full">Use another account</a>
+            {% else %}
+              <div class="field">
+                <label for="identifier">Username or Email</label>
+                <input
+                  id="identifier"
+                  name="identifier"
+                  type="text"
+                  value="{{ identifier or '' }}"
+                  placeholder="you@company.com"
+                  required
+                  autofocus
+                />
+              </div>
+
+              <div class="field">
+                <label for="password">Password</label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  required
+                />
+                <div style="margin-top:2px;">
+                  <a href="{{ url_for('forgot_password') }}" style="font-size:12.5px; font-weight:600;">Forgot password?</a>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Sign in &rarr;</button>
+            {% endif %}
+          </form>
+
+          <p class="card-desc" style="margin-top:2px;">
+            New to TRUSTGATE?
+            <a href="{{ url_for('register') }}" style="font-weight:600;">Create an account</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="auth-footer-bar">
+        <span>&copy; 2026 TRUSTGATE</span>
+        <span>ENTERPRISE SECURITY WORKSPACE</span>
+      </div>
+    </section>
+
+    <aside class="auth-right">
+      <div>
+        <p class="eyebrow" style="color:#d4ef82;">TRUSTGATE / ACCESS CONTROL</p>
+        <h2>A secure start.</h2>
+        <p class="sub">A dedicated workspace for external security.</p>
+      </div>
+      <img src="{{ url_for('static', filename='assets/gate-telemetry.svg') }}" alt="" class="telemetry-art" />
+      <div class="auth-footer-bar">
+        <span style="color:#d4ef82;">01 / WORKSPACE ACCESS</span>
+        <span style="color:#a6ad99;">TRUSTGATE SECURITY</span>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ active_theme or 'dark' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustGate — See Your Attack Surface. Understand Your Security.</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <a href="{{ url_for('landing') }}" class="brand-link">
+        <img src="{{ url_for('static', filename='assets/gate-mark.svg') }}" alt="" class="brand-mark" width="25" height="25" />
+        <span class="brand-wordmark">TRUSTGATE</span>
+      </a>
+      <nav class="landing-links" aria-label="Landing sections">
+        <a href="#capabilities">Platform</a>
+        <a href="#workflow">Workflow</a>
+        <a href="{{ url_for('overview') }}">Product tour</a>
+      </nav>
+      <div style="display:flex; gap:10px; align-items:center;">
+        {% if current_user %}
+          <a href="{{ url_for('overview') }}" class="btn btn-primary">Open workspace &rarr;</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-secondary">Sign in</a>
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Get started &nearr;</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="landing-container">
+    <section class="landing-hero">
+      <div>
+        <p class="eyebrow">01 / EXTERNAL EXPOSURE MANAGEMENT</p>
+        <h1>See Your Attack Surface. Understand Your Security.</h1>
+        <p class="page-subtitle" style="font-size:16px; max-width:560px;">
+          Discover what is exposed, prioritise real security risks, verify remediations, and validate threat intelligence with STIX 2.1 and TAXII 2.1 in one unified platform.
+        </p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;">
+          <a href="{{ url_for('register') }}" class="btn btn-primary">Get started &nearr;</a>
+          <a href="{{ url_for('overview') }}" class="btn btn-secondary">View workspace</a>
+        </div>
+      </div>
+
+      <div class="exposure-map-card">
+        <div class="exposure-map-head">
+          <span>EXPOSURE MAP / 01</span>
+          <span style="color: var(--accent-text);">&bull; MONITORING</span>
+        </div>
+        <div class="exposure-map-body">
+          <img src="{{ url_for('static', filename='assets/gate-telemetry.svg') }}" alt="TrustGate attack surface telemetry" style="width:100%; max-width:390px; height:auto;" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <span class="pill pill-accent">WHOIS &amp; DNS</span>
+            <span class="pill pill-ok">SSL / TLS</span>
+            <span class="pill pill-medium">Headers &amp; Cookies</span>
+            <span class="pill pill-neutral">STIX 2.1 / TAXII 2.1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="landing-section">
+      <p class="eyebrow">02 / INTEGRATED SECURITY MODULES</p>
+      <h2 class="page-title" style="font-size:32px;">Twenty checks inside one workflow.</h2>
+      <div class="cap-grid">
+        <article class="card">
+          <span class="mono-tag">01 · RECONNAISSANCE</span>
+          <h3 style="margin:8px 0 6px;">Domain Intelligence</h3>
+          <p class="card-desc">WHOIS registration &amp; expiry, DNS records, Subfinder discovery, IPv4/IPv6 resolution, and Nmap port &amp; service detection.</p>
+        </article>
+        <article class="card">
+          <span class="mono-tag">02 · APPLICATION SURFACE</span>
+          <h3 style="margin:8px 0 6px;">Website Assessment</h3>
+          <p class="card-desc">SSL certificate validity &amp; expiry, TLS configuration, HTTPS enforcement, HTTP security headers, cookie flags, and directory listing exposure.</p>
+        </article>
+        <article class="card">
+          <span class="mono-tag">03 · FIXES &amp; STIX/TAXII</span>
+          <h3 style="margin:8px 0 6px;">Remediation &amp; Threat Intel</h3>
+          <p class="card-desc">Automatic Flask/server configuration fixes, guided remediation, SQLite allowlisting, confidence scoring, and STIX 2.1 / TAXII 2.1 sharing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="landing-section">
+      <p class="eyebrow">03 / OPERATING WORKFLOW</p>
+      <h2 class="page-title" style="font-size:32px;">A repeatable path to lower exposure.</h2>
+      <div class="cap-grid">
+        <article class="card">
+          <span class="mono-tag">01</span>
+          <h3 style="margin:8px 0 6px;">Map the surface</h3>
+          <p class="card-desc">Submit an authorised domain or web target to collect domain, network, TLS, and HTTP posture in one pass.</p>
+        </article>
+        <article class="card">
+          <span class="mono-tag">02</span>
+          <h3 style="margin:8px 0 6px;">Apply hardening</h3>
+          <p class="card-desc">Generate automatic Flask, Nginx, or Apache security configs and follow guided remediation steps.</p>
+        </article>
+        <article class="card">
+          <span class="mono-tag">03</span>
+          <h3 style="margin:8px 0 6px;">Share trusted intel</h3>
+          <p class="card-desc">Score indicators, protect core assets in the SQLite allowlist, and share validated STIX 2.1 bundles over TAXII 2.1.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="landing-section" style="border-bottom:none;">
+      <p class="eyebrow">SECURITY WITH A CLEAR NEXT STEP</p>
+      <h2 class="page-title" style="font-size:34px; margin-bottom:16px;">Make exposure visible.</h2>
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Create an account &nearr;</a>
+    </section>
+  </main>
+
+  <footer class="landing-container" style="border-top:1px solid var(--border); padding:24px 0 38px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <span class="mono-tag">&copy; 2026 TRUSTGATE / External exposure intelligence</span>
+    <div style="display:flex; gap:16px; font-size:13px;">
+      <a href="{{ url_for('overview') }}">Workspace</a>
+      <a href="{{ url_for('login') }}">Sign in</a>
+    </div>
+  </footer>
+</body>
+</html>

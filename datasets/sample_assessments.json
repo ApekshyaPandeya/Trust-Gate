@@ -1,0 +1,3273 @@
+{
+  "exported_count": 14,
+  "assessments": [
+    {
+      "id": 1,
+      "assessment_type": "domain",
+      "domain": "example.com",
+      "scanned_at": "2026-12-05 20:17:46 UTC",
+      "duration_ms": 11497,
+      "expiry_state": "Valid",
+      "dns_records_count": 9,
+      "subdomains_count": 1,
+      "ip_addresses_count": 4,
+      "findings_high": 0,
+      "findings_medium": 0,
+      "report": {
+        "domain": "example.com",
+        "scanned_at": "2026-12-05 20:17:46 UTC",
+        "duration_ms": 11497,
+        "summary": {
+          "tools_completed": 4,
+          "tools_total": 4,
+          "expiry_state": "Valid",
+          "days_until_expiry": 250,
+          "dns_records_count": 9,
+          "subdomains_count": 1,
+          "ip_addresses_count": 4
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "WHOIS",
+            "title": "Domain registration valid (250 days remaining)",
+            "detail": "Registrar: RESERVED-Internet Assigned Numbers Authority."
+          },
+          {
+            "severity": "ok",
+            "category": "DNS",
+            "title": "SPF record present",
+            "detail": "Domain publishes a v=spf1 sender policy in DNS TXT."
+          },
+          {
+            "severity": "info",
+            "category": "Subdomains",
+            "title": "1 subdomain(s) discovered",
+            "detail": "1 currently resolve to an IPv4 address."
+          }
+        ],
+        "tools": {
+          "domain_info": {
+            "tool": "Domain Information & Expiry",
+            "technology": "python-whois",
+            "domain": "example.com",
+            "status": "ok",
+            "error": null,
+            "data": {
+              "registered_domain": "example.com",
+              "registrar": "RESERVED-Internet Assigned Numbers Authority",
+              "organization": "Redacted / Unavailable",
+              "country": "Unavailable",
+              "creation_date": "1995-08-14 04:00 UTC",
+              "expiration_date": "2027-08-13 04:00 UTC",
+              "updated_date": "2026-08-14 08:01 UTC",
+              "days_until_expiry": 250,
+              "expiry_state": "Valid",
+              "domain_age_days": 11436,
+              "domain_statuses": [
+                "clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited",
+                "clientTransferProhibited https://icann.org/epp#clientTransferProhibited",
+                "clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited"
+              ],
+              "name_servers": [
+                "elliott.ns.cloudflare.com",
+                "hera.ns.cloudflare.com"
+              ],
+              "emails": []
+            }
+          },
+          "dns_records": {
+            "tool": "DNS Record Checker",
+            "technology": "dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "total_records": 9,
+            "records": {
+              "A": {
+                "status": "found",
+                "count": 2,
+                "ttl": 230,
+                "records": [
+                  "172.66.147.243",
+                  "104.20.23.154"
+                ],
+                "message": "2 record(s) found"
+              },
+              "AAAA": {
+                "status": "found",
+                "count": 2,
+                "ttl": 131,
+                "records": [
+                  "2606:4700:10::ac42:93f3",
+                  "2606:4700:10::6814:179a"
+                ],
+                "message": "2 record(s) found"
+              },
+              "MX": {
+                "status": "found",
+                "count": 1,
+                "ttl": 300,
+                "records": [
+                  "0 "
+                ],
+                "message": "1 record(s) found"
+              },
+              "TXT": {
+                "status": "found",
+                "count": 2,
+                "ttl": 300,
+                "records": [
+                  "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+                  "v=spf1 -all"
+                ],
+                "message": "2 record(s) found"
+              },
+              "NS": {
+                "status": "found",
+                "count": 2,
+                "ttl": 86400,
+                "records": [
+                  "elliott.ns.cloudflare.com",
+                  "hera.ns.cloudflare.com"
+                ],
+                "message": "2 record(s) found"
+              },
+              "CNAME": {
+                "status": "no_records",
+                "count": 0,
+                "ttl": null,
+                "records": [],
+                "message": "No records found"
+              }
+            }
+          },
+          "subdomains": {
+            "tool": "Subdomain Discovery",
+            "technology": "Subfinder / Sublist3r + crt.sh + dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "total_found": 1,
+            "resolved_count": 1,
+            "engines": [
+              {
+                "engine": "Subfinder",
+                "status": "unavailable",
+                "detail": "subfinder binary not found on PATH"
+              },
+              {
+                "engine": "Sublist3r",
+                "status": "unavailable",
+                "detail": "sublist3r package not installed"
+              },
+              {
+                "engine": "Certificate Transparency (crt.sh)",
+                "status": "unavailable",
+                "detail": "crt.sh request timed out"
+              },
+              {
+                "engine": "DNS Common Wordlist (dnspython)",
+                "status": "ok",
+                "detail": "Resolved 1 of 35 common prefixes"
+              }
+            ],
+            "subdomains": [
+              {
+                "subdomain": "www.example.com",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "172.66.147.243",
+                  "104.20.23.154"
+                ],
+                "resolves": true
+              }
+            ]
+          },
+          "ip_resolution": {
+            "tool": "IP Address Resolution",
+            "technology": "socket + dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "ipv4_count": 2,
+            "ipv6_count": 2,
+            "addresses": [
+              {
+                "ip": "172.66.147.243",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "104.20.23.154",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:10::6814:179a",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:10::ac42:93f3",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              }
+            ],
+            "socket_summary": {
+              "ipv4": [
+                "172.66.147.243",
+                "104.20.23.154"
+              ],
+              "ipv6": [
+                "2606:4700:10::6814:179a",
+                "2606:4700:10::ac42:93f3"
+              ],
+              "error": null
+            },
+            "dnspython_summary": {
+              "ipv4": [
+                "104.20.23.154",
+                "172.66.147.243"
+              ],
+              "ipv6": [
+                "2606:4700:10::6814:179a",
+                "2606:4700:10::ac42:93f3"
+              ],
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "assessment_type": "web",
+      "domain": "http://localhost/dvwa/",
+      "scanned_at": "2026-12-05 20:17:46 UTC",
+      "duration_ms": 94,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 1,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "http://localhost/dvwa/",
+        "target_url": "http://localhost/dvwa/",
+        "hostname": "localhost",
+        "resolved_ips": [
+          "::1",
+          "127.0.0.1"
+        ],
+        "scanned_at": "2026-12-05 20:17:46 UTC",
+        "duration_ms": 94,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": false,
+          "headers_present": 0,
+          "headers_missing": 6,
+          "cookies_count": 2,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 5
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "category": "Transport",
+            "title": "Target served over unencrypted HTTP",
+            "detail": "Final URL is http://localhost/dvwa/login.php. Enable HTTPS in production deployments."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Frame-Options is missing",
+            "detail": "Prevents the page from being embedded in external iframes (clickjacking protection). Remediation: Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "X-Powered-By header exposed (PHP/8.2.12)",
+            "detail": "Suppress or generalize the X-Powered-By header in web server configuration."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'security' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP); Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "low",
+            "category": "Cookies",
+            "title": "Cookie 'PHPSESSID' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": false,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 302,
+                "url": "http://localhost/dvwa/"
+              }
+            ],
+            "present_count": 0,
+            "missing_count": 6,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "info",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              },
+              {
+                "header": "X-Powered-By",
+                "value": "PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the X-Powered-By header.",
+                "remediation": "Suppress or generalize the X-Powered-By header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "total_cookies": 2,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "security",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "PHPSESSID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Strict",
+                "path": "/",
+                "severity": "low",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "assessment_type": "web",
+      "domain": "http://localhost/dvwa/",
+      "scanned_at": "2026-12-06 03:49:23 UTC",
+      "duration_ms": 156,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 1,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "http://localhost/dvwa/",
+        "target_url": "http://localhost/dvwa/",
+        "hostname": "localhost",
+        "resolved_ips": [
+          "::1",
+          "127.0.0.1"
+        ],
+        "scanned_at": "2026-12-06 03:49:23 UTC",
+        "duration_ms": 156,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": false,
+          "headers_present": 0,
+          "headers_missing": 6,
+          "cookies_count": 2,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 5
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "category": "Transport",
+            "title": "Target served over unencrypted HTTP",
+            "detail": "Final URL is http://localhost/dvwa/login.php. Enable HTTPS in production deployments."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Frame-Options is missing",
+            "detail": "Prevents the page from being embedded in external iframes (clickjacking protection). Remediation: Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "X-Powered-By header exposed (PHP/8.2.12)",
+            "detail": "Suppress or generalize the X-Powered-By header in web server configuration."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'security' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP); Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "low",
+            "category": "Cookies",
+            "title": "Cookie 'PHPSESSID' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": false,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 302,
+                "url": "http://localhost/dvwa/"
+              }
+            ],
+            "present_count": 0,
+            "missing_count": 6,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "info",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              },
+              {
+                "header": "X-Powered-By",
+                "value": "PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the X-Powered-By header.",
+                "remediation": "Suppress or generalize the X-Powered-By header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "total_cookies": 2,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "security",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "PHPSESSID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Strict",
+                "path": "/",
+                "severity": "low",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "assessment_type": "web",
+      "domain": "http://localhost/dvwa/login.php",
+      "scanned_at": "2026-12-06 03:49:32 UTC",
+      "duration_ms": 69,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 1,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "http://localhost/dvwa/login.php",
+        "target_url": "http://localhost/dvwa/login.php",
+        "hostname": "localhost",
+        "resolved_ips": [
+          "::1",
+          "127.0.0.1"
+        ],
+        "scanned_at": "2026-12-06 03:49:32 UTC",
+        "duration_ms": 69,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": false,
+          "headers_present": 0,
+          "headers_missing": 6,
+          "cookies_count": 2,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 5
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "category": "Transport",
+            "title": "Target served over unencrypted HTTP",
+            "detail": "Final URL is http://localhost/dvwa/login.php. Enable HTTPS in production deployments."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Frame-Options is missing",
+            "detail": "Prevents the page from being embedded in external iframes (clickjacking protection). Remediation: Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "X-Powered-By header exposed (PHP/8.2.12)",
+            "detail": "Suppress or generalize the X-Powered-By header in web server configuration."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'security' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP); Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "low",
+            "category": "Cookies",
+            "title": "Cookie 'PHPSESSID' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/login.php",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": false,
+            "redirect_count": 0,
+            "redirects": [],
+            "present_count": 0,
+            "missing_count": 6,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "info",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              },
+              {
+                "header": "X-Powered-By",
+                "value": "PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the X-Powered-By header.",
+                "remediation": "Suppress or generalize the X-Powered-By header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/login.php",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "total_cookies": 2,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "security",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "PHPSESSID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Strict",
+                "path": "/",
+                "severity": "low",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "assessment_type": "web",
+      "domain": "https://google.com/",
+      "scanned_at": "2026-12-06 03:49:43 UTC",
+      "duration_ms": 3559,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 6,
+      "findings_high": 1,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "https://google.com/",
+        "target_url": "https://google.com/",
+        "hostname": "google.com",
+        "resolved_ips": [
+          "192.178.158.138",
+          "192.178.158.139",
+          "192.178.158.100",
+          "192.178.158.113",
+          "192.178.158.101",
+          "192.178.158.102"
+        ],
+        "scanned_at": "2026-12-06 03:49:43 UTC",
+        "duration_ms": 3559,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": true,
+          "headers_present": 1,
+          "headers_missing": 5,
+          "cookies_count": 3,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 3
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "Transport",
+            "title": "HTTPS active on target",
+            "detail": "Final response served over HTTPS (https://www.google.com/)."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "Strict-Transport-Security is missing",
+            "detail": "Instructs browsers to only communicate with the site over HTTPS (HSTS). Remediation: Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (gws)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie '__Secure-STRP' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'AEC' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'NID' missing security attributes",
+            "detail": "Missing Secure flag on HTTPS response; Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "https://google.com/",
+            "final_url": "https://www.google.com/",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": true,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 301,
+                "url": "https://google.com/"
+              }
+            ],
+            "present_count": 1,
+            "missing_count": 5,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "present",
+                "value": "SAMEORIGIN",
+                "severity": "ok",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "gws",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "https://google.com/",
+            "final_url": "https://www.google.com/",
+            "status": "ok",
+            "total_cookies": 3,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "__Secure-STRP",
+                "httponly": false,
+                "secure": true,
+                "samesite": "strict",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "AEC",
+                "httponly": true,
+                "secure": true,
+                "samesite": "lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "NID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag on HTTPS response",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "assessment_type": "domain",
+      "domain": "heraldcollege.edu.np",
+      "scanned_at": "2026-12-06 03:54:00 UTC",
+      "duration_ms": 2430,
+      "expiry_state": "Unavailable",
+      "dns_records_count": 17,
+      "subdomains_count": 2,
+      "ip_addresses_count": 4,
+      "findings_high": 0,
+      "findings_medium": 0,
+      "report": {
+        "domain": "heraldcollege.edu.np",
+        "scanned_at": "2026-12-06 03:54:00 UTC",
+        "duration_ms": 2430,
+        "summary": {
+          "tools_completed": 3,
+          "tools_total": 4,
+          "expiry_state": "Unavailable",
+          "days_until_expiry": null,
+          "dns_records_count": 17,
+          "subdomains_count": 2,
+          "ip_addresses_count": 4
+        },
+        "findings": [
+          {
+            "severity": "info",
+            "category": "WHOIS",
+            "title": "WHOIS details unavailable or redacted",
+            "detail": "WHOIS lookup failed: Whois command returned no output"
+          },
+          {
+            "severity": "ok",
+            "category": "DNS",
+            "title": "SPF record present",
+            "detail": "Domain publishes a v=spf1 sender policy in DNS TXT."
+          },
+          {
+            "severity": "info",
+            "category": "Subdomains",
+            "title": "2 subdomain(s) discovered",
+            "detail": "2 currently resolve to an IPv4 address."
+          }
+        ],
+        "tools": {
+          "domain_info": {
+            "tool": "Domain Information & Expiry",
+            "technology": "python-whois",
+            "domain": "heraldcollege.edu.np",
+            "status": "unavailable",
+            "error": "WHOIS lookup failed: Whois command returned no output",
+            "data": null
+          },
+          "dns_records": {
+            "tool": "DNS Record Checker",
+            "technology": "dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "total_records": 17,
+            "records": {
+              "A": {
+                "status": "found",
+                "count": 2,
+                "ttl": 6,
+                "records": [
+                  "104.21.14.95",
+                  "172.67.158.153"
+                ],
+                "message": "2 record(s) found"
+              },
+              "AAAA": {
+                "status": "found",
+                "count": 2,
+                "ttl": 210,
+                "records": [
+                  "2606:4700:3032::ac43:9e99",
+                  "2606:4700:3036::6815:e5f"
+                ],
+                "message": "2 record(s) found"
+              },
+              "MX": {
+                "status": "found",
+                "count": 5,
+                "ttl": 300,
+                "records": [
+                  "1 aspmx.l.google.com",
+                  "10 alt3.aspmx.l.google.com",
+                  "10 alt4.aspmx.l.google.com",
+                  "5 alt1.aspmx.l.google.com",
+                  "5 alt2.aspmx.l.google.com"
+                ],
+                "message": "5 record(s) found"
+              },
+              "TXT": {
+                "status": "found",
+                "count": 6,
+                "ttl": 300,
+                "records": [
+                  "MS=15CBF4715310627827D1B87619F0EFE1D4A6F4BD",
+                  "MS=ms68827217",
+                  "MS=ms71720984",
+                  "facebook-domain-verification=ig78zivuq48qg65hlxvefmkjh1mqvp",
+                  "google-site-verification=Lb_VHlm066qaneaZmcEmIW15HQ1YFFM_E6YM5cusaUs",
+                  "v=spf1 include:_spf.google.com include:protection.outlook.com ~all"
+                ],
+                "message": "6 record(s) found"
+              },
+              "NS": {
+                "status": "found",
+                "count": 2,
+                "ttl": 86400,
+                "records": [
+                  "george.ns.cloudflare.com",
+                  "lia.ns.cloudflare.com"
+                ],
+                "message": "2 record(s) found"
+              },
+              "CNAME": {
+                "status": "no_records",
+                "count": 0,
+                "ttl": null,
+                "records": [],
+                "message": "No records found"
+              }
+            }
+          },
+          "subdomains": {
+            "tool": "Subdomain Discovery",
+            "technology": "Subfinder / Sublist3r + crt.sh + dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "total_found": 2,
+            "resolved_count": 2,
+            "engines": [
+              {
+                "engine": "Subfinder",
+                "status": "unavailable",
+                "detail": "subfinder binary not found on PATH"
+              },
+              {
+                "engine": "Sublist3r",
+                "status": "unavailable",
+                "detail": "sublist3r package not installed"
+              },
+              {
+                "engine": "Certificate Transparency (crt.sh)",
+                "status": "unavailable",
+                "detail": "crt.sh returned HTTP 502"
+              },
+              {
+                "engine": "DNS Common Wordlist (dnspython)",
+                "status": "ok",
+                "detail": "Resolved 2 of 35 common prefixes"
+              }
+            ],
+            "subdomains": [
+              {
+                "subdomain": "portal.heraldcollege.edu.np",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "172.67.158.153",
+                  "104.21.14.95"
+                ],
+                "resolves": true
+              },
+              {
+                "subdomain": "www.heraldcollege.edu.np",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "104.21.14.95",
+                  "172.67.158.153"
+                ],
+                "resolves": true
+              }
+            ]
+          },
+          "ip_resolution": {
+            "tool": "IP Address Resolution",
+            "technology": "socket + dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "ipv4_count": 2,
+            "ipv6_count": 2,
+            "addresses": [
+              {
+                "ip": "172.67.158.153",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "104.21.14.95",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:3036::6815:e5f",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:3032::ac43:9e99",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "dnspython"
+                ],
+                "ptr": null
+              }
+            ],
+            "socket_summary": {
+              "ipv4": [
+                "172.67.158.153",
+                "104.21.14.95"
+              ],
+              "ipv6": [],
+              "error": null
+            },
+            "dnspython_summary": {
+              "ipv4": [
+                "172.67.158.153",
+                "104.21.14.95"
+              ],
+              "ipv6": [
+                "2606:4700:3036::6815:e5f",
+                "2606:4700:3032::ac43:9e99"
+              ],
+              "errors": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "assessment_type": "web",
+      "domain": "https://cloudflare.com/",
+      "scanned_at": "2026-12-06 03:58:55 UTC",
+      "duration_ms": 2934,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 0,
+      "findings_medium": 2,
+      "report": {
+        "assessment_type": "web",
+        "domain": "https://cloudflare.com/",
+        "target_url": "https://cloudflare.com/",
+        "hostname": "cloudflare.com",
+        "resolved_ips": [
+          "104.16.132.229",
+          "104.16.133.229"
+        ],
+        "scanned_at": "2026-12-06 03:58:55 UTC",
+        "duration_ms": 2934,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": true,
+          "headers_present": 6,
+          "headers_missing": 0,
+          "cookies_count": 6,
+          "insecure_cookies_count": 2,
+          "findings_high": 0,
+          "findings_medium": 2,
+          "findings_low": 1
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "Transport",
+            "title": "HTTPS active on target",
+            "detail": "Final response served over HTTPS (https://www.cloudflare.com/)."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (cloudflare)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '__cf_bm' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '_cf_c' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie '_ga' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie); Missing Secure flag on HTTPS response; Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'cfz_google-analytics_v4' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'cfz_adobe' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "https://cloudflare.com/",
+            "final_url": "https://www.cloudflare.com/",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": true,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 301,
+                "url": "https://cloudflare.com/"
+              }
+            ],
+            "present_count": 6,
+            "missing_count": 0,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "present",
+                "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+                "severity": "ok",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "present",
+                "value": "SAMEORIGIN",
+                "severity": "ok",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "present",
+                "value": "nosniff",
+                "severity": "ok",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "present",
+                "value": "max-age=31536000; includeSubDomains",
+                "severity": "ok",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "present",
+                "value": "strict-origin-when-cross-origin",
+                "severity": "ok",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "present",
+                "value": "geolocation=(), camera=(), microphone=()",
+                "severity": "ok",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "cloudflare",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "https://cloudflare.com/",
+            "final_url": "https://www.cloudflare.com/",
+            "status": "ok",
+            "total_cookies": 6,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "__cf_bm",
+                "httponly": true,
+                "secure": true,
+                "samesite": "None",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_cf_c",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_ga",
+                "httponly": false,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)",
+                  "Missing Secure flag on HTTPS response",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "cfz_google-analytics_v4",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "cfz_adobe",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity",
+                "httponly": false,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "assessment_type": "web",
+      "domain": "https://github.com/",
+      "scanned_at": "2026-12-06 03:59:10 UTC",
+      "duration_ms": 1628,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 1,
+      "findings_high": 0,
+      "findings_medium": 1,
+      "report": {
+        "assessment_type": "web",
+        "domain": "https://github.com/",
+        "target_url": "https://github.com/",
+        "hostname": "github.com",
+        "resolved_ips": [
+          "57.155.223.240"
+        ],
+        "scanned_at": "2026-12-06 03:59:10 UTC",
+        "duration_ms": 1628,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": true,
+          "headers_present": 5,
+          "headers_missing": 1,
+          "cookies_count": 3,
+          "insecure_cookies_count": 1,
+          "findings_high": 0,
+          "findings_medium": 1,
+          "findings_low": 2
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "Transport",
+            "title": "HTTPS active on target",
+            "detail": "Final response served over HTTPS (https://github.com/)."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (github.com)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '_gh_sess' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie '_octo' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'logged_in' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "https://github.com/",
+            "final_url": "https://github.com/",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": true,
+            "redirect_count": 0,
+            "redirects": [],
+            "present_count": 5,
+            "missing_count": 1,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "present",
+                "value": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://*.wps.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com wss://production-copilot-host-westus3.webpubsub.azure.com wss://production-copilot-host-eastasia.webpubsub.azure.com wss://production-copilot-host-austriaeast.webpubsub.azure.com api.github.com/cmc_internal/api/ edge.fullstory.com rs.fullstory.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com www.youtube-nocookie.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com images.ctfassets.net/8aevphvgewt8/; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com assets.ctfassets.net/8aevphvgewt8/ videos.ctfassets.net/8aevphvgewt8/; script-src github.githubassets.com 'sha256-+GyWTppwx1Z6N80ATXyHRHVc8ohir1rSYt/+DJPqs6w='; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+                "severity": "ok",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "present",
+                "value": "deny",
+                "severity": "ok",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "present",
+                "value": "nosniff",
+                "severity": "ok",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "present",
+                "value": "max-age=31536000; includeSubdomains; preload",
+                "severity": "ok",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "present",
+                "value": "origin-when-cross-origin, strict-origin-when-cross-origin",
+                "severity": "ok",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "github.com",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "https://github.com/",
+            "final_url": "https://github.com/",
+            "status": "ok",
+            "total_cookies": 3,
+            "insecure_count": 1,
+            "cookies": [
+              {
+                "name": "_gh_sess",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_octo",
+                "httponly": false,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "logged_in",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "assessment_type": "web",
+      "domain": "http://localhost/dvwa/",
+      "scanned_at": "2026-12-17 03:51:42 UTC",
+      "duration_ms": 237,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 1,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "http://localhost/dvwa/",
+        "target_url": "http://localhost/dvwa/",
+        "hostname": "localhost",
+        "resolved_ips": [
+          "::1",
+          "127.0.0.1"
+        ],
+        "scanned_at": "2026-12-17 03:51:42 UTC",
+        "duration_ms": 237,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": false,
+          "headers_present": 0,
+          "headers_missing": 6,
+          "cookies_count": 2,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 5
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "category": "Transport",
+            "title": "Target served over unencrypted HTTP",
+            "detail": "Final URL is http://localhost/dvwa/login.php. Enable HTTPS in production deployments."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Frame-Options is missing",
+            "detail": "Prevents the page from being embedded in external iframes (clickjacking protection). Remediation: Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "Server header exposed (Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12)",
+            "detail": "Suppress or generalize the Server header in web server configuration."
+          },
+          {
+            "severity": "low",
+            "category": "Disclosure",
+            "title": "X-Powered-By header exposed (PHP/8.2.12)",
+            "detail": "Suppress or generalize the X-Powered-By header in web server configuration."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'security' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP); Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "low",
+            "category": "Cookies",
+            "title": "Cookie 'PHPSESSID' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": false,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 302,
+                "url": "http://localhost/dvwa/"
+              }
+            ],
+            "present_count": 0,
+            "missing_count": 6,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "info",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              },
+              {
+                "header": "X-Powered-By",
+                "value": "PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the X-Powered-By header.",
+                "remediation": "Suppress or generalize the X-Powered-By header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "total_cookies": 2,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "security",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "PHPSESSID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Strict",
+                "path": "/",
+                "severity": "low",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "assessment_type": "domain",
+      "domain": "example.com",
+      "scanned_at": "2026-12-10 09:15:00 UTC",
+      "duration_ms": 11497,
+      "expiry_state": "Valid",
+      "dns_records_count": 9,
+      "subdomains_count": 1,
+      "ip_addresses_count": 4,
+      "findings_high": 0,
+      "findings_medium": 0,
+      "report": {
+        "domain": "example.com",
+        "scanned_at": "2026-12-10 09:15:00 UTC",
+        "duration_ms": 11497,
+        "summary": {
+          "tools_completed": 4,
+          "tools_total": 4,
+          "expiry_state": "Valid",
+          "days_until_expiry": 250,
+          "dns_records_count": 9,
+          "subdomains_count": 1,
+          "ip_addresses_count": 4
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "WHOIS",
+            "title": "Domain registration valid (250 days remaining)",
+            "detail": "Registrar: RESERVED-Internet Assigned Numbers Authority."
+          },
+          {
+            "severity": "ok",
+            "category": "DNS",
+            "title": "SPF record present",
+            "detail": "Domain publishes a v=spf1 sender policy in DNS TXT."
+          },
+          {
+            "severity": "info",
+            "category": "Subdomains",
+            "title": "1 subdomain(s) discovered",
+            "detail": "1 currently resolve to an IPv4 address."
+          }
+        ],
+        "tools": {
+          "domain_info": {
+            "tool": "Domain Information & Expiry",
+            "technology": "python-whois",
+            "domain": "example.com",
+            "status": "ok",
+            "error": null,
+            "data": {
+              "registered_domain": "example.com",
+              "registrar": "RESERVED-Internet Assigned Numbers Authority",
+              "organization": "Redacted / Unavailable",
+              "country": "Unavailable",
+              "creation_date": "1995-08-14 04:00 UTC",
+              "expiration_date": "2027-08-13 04:00 UTC",
+              "updated_date": "2026-08-14 08:01 UTC",
+              "days_until_expiry": 250,
+              "expiry_state": "Valid",
+              "domain_age_days": 11436,
+              "domain_statuses": [
+                "clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited",
+                "clientTransferProhibited https://icann.org/epp#clientTransferProhibited",
+                "clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited"
+              ],
+              "name_servers": [
+                "elliott.ns.cloudflare.com",
+                "hera.ns.cloudflare.com"
+              ],
+              "emails": []
+            }
+          },
+          "dns_records": {
+            "tool": "DNS Record Checker",
+            "technology": "dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "total_records": 9,
+            "records": {
+              "A": {
+                "status": "found",
+                "count": 2,
+                "ttl": 230,
+                "records": [
+                  "172.66.147.243",
+                  "104.20.23.154"
+                ],
+                "message": "2 record(s) found"
+              },
+              "AAAA": {
+                "status": "found",
+                "count": 2,
+                "ttl": 131,
+                "records": [
+                  "2606:4700:10::ac42:93f3",
+                  "2606:4700:10::6814:179a"
+                ],
+                "message": "2 record(s) found"
+              },
+              "MX": {
+                "status": "found",
+                "count": 1,
+                "ttl": 300,
+                "records": [
+                  "0 "
+                ],
+                "message": "1 record(s) found"
+              },
+              "TXT": {
+                "status": "found",
+                "count": 2,
+                "ttl": 300,
+                "records": [
+                  "_k2n1y4vw3qtb4skdx9e7dxt97qrmmq9",
+                  "v=spf1 -all"
+                ],
+                "message": "2 record(s) found"
+              },
+              "NS": {
+                "status": "found",
+                "count": 2,
+                "ttl": 86400,
+                "records": [
+                  "elliott.ns.cloudflare.com",
+                  "hera.ns.cloudflare.com"
+                ],
+                "message": "2 record(s) found"
+              },
+              "CNAME": {
+                "status": "no_records",
+                "count": 0,
+                "ttl": null,
+                "records": [],
+                "message": "No records found"
+              }
+            }
+          },
+          "subdomains": {
+            "tool": "Subdomain Discovery",
+            "technology": "Subfinder / Sublist3r + crt.sh + dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "total_found": 1,
+            "resolved_count": 1,
+            "engines": [
+              {
+                "engine": "Subfinder",
+                "status": "unavailable",
+                "detail": "subfinder binary not found on PATH"
+              },
+              {
+                "engine": "Sublist3r",
+                "status": "unavailable",
+                "detail": "sublist3r package not installed"
+              },
+              {
+                "engine": "Certificate Transparency (crt.sh)",
+                "status": "unavailable",
+                "detail": "crt.sh request timed out"
+              },
+              {
+                "engine": "DNS Common Wordlist (dnspython)",
+                "status": "ok",
+                "detail": "Resolved 1 of 35 common prefixes"
+              }
+            ],
+            "subdomains": [
+              {
+                "subdomain": "www.example.com",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "172.66.147.243",
+                  "104.20.23.154"
+                ],
+                "resolves": true
+              }
+            ]
+          },
+          "ip_resolution": {
+            "tool": "IP Address Resolution",
+            "technology": "socket + dnspython",
+            "domain": "example.com",
+            "status": "ok",
+            "ipv4_count": 2,
+            "ipv6_count": 2,
+            "addresses": [
+              {
+                "ip": "172.66.147.243",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "104.20.23.154",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:10::6814:179a",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:10::ac42:93f3",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              }
+            ],
+            "socket_summary": {
+              "ipv4": [
+                "172.66.147.243",
+                "104.20.23.154"
+              ],
+              "ipv6": [
+                "2606:4700:10::6814:179a",
+                "2606:4700:10::ac42:93f3"
+              ],
+              "error": null
+            },
+            "dnspython_summary": {
+              "ipv4": [
+                "104.20.23.154",
+                "172.66.147.243"
+              ],
+              "ipv6": [
+                "2606:4700:10::6814:179a",
+                "2606:4700:10::ac42:93f3"
+              ],
+              "errors": []
+            }
+          }
+        },
+        "scan_id": 1
+      }
+    },
+    {
+      "id": 14,
+      "assessment_type": "web",
+      "domain": "http://localhost/dvwa/",
+      "scanned_at": "2026-12-14 11:30:00 UTC",
+      "duration_ms": 156,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 2,
+      "findings_medium": 4,
+      "report": {
+        "assessment_type": "web",
+        "domain": "http://localhost/dvwa/",
+        "target_url": "http://localhost/dvwa/",
+        "hostname": "localhost",
+        "resolved_ips": [
+          "::1",
+          "127.0.0.1"
+        ],
+        "scanned_at": "2026-12-14 11:30:00 UTC",
+        "duration_ms": 156,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": false,
+          "headers_present": 0,
+          "headers_missing": 6,
+          "cookies_count": 2,
+          "insecure_cookies_count": 2,
+          "findings_high": 1,
+          "findings_medium": 4,
+          "findings_low": 5
+        },
+        "findings": [
+          {
+            "severity": "medium",
+            "category": "Transport",
+            "title": "Target served over unencrypted HTTP",
+            "detail": "Final URL is http://localhost/dvwa/login.php. Enable HTTPS in production deployments."
+          },
+          {
+            "severity": "high",
+            "category": "Headers",
+            "title": "Content-Security-Policy is missing",
+            "detail": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact. Remediation: Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Frame-Options is missing",
+            "detail": "Prevents the page from being embedded in external iframes (clickjacking protection). Remediation: Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+          },
+          {
+            "severity": "medium",
+            "category": "Headers",
+            "title": "X-Content-Type-Options is missing",
+            "detail": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type. Remediation: Set X-Content-Type-Options: nosniff."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Referrer-Policy is missing",
+            "detail": "Controls how much URL/referrer information is leaked when navigating to other sites. Remediation: Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'security' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP); Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "low",
+            "category": "Cookies",
+            "title": "Cookie 'PHPSESSID' missing security attributes",
+            "detail": "Missing Secure flag (target served over plain HTTP). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "high",
+            "category": "Directory Exposure",
+            "title": "Directory listing enabled (/images/)",
+            "detail": "Disable autoindex / directory browsing on web server directories."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": false,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 302,
+                "url": "http://localhost/dvwa/"
+              }
+            ],
+            "present_count": 0,
+            "missing_count": 6,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "high",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "medium",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "info",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "Apache/2.4.58 (Win64) OpenSSL/3.1.3 PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              },
+              {
+                "header": "X-Powered-By",
+                "value": "PHP/8.2.12",
+                "severity": "low",
+                "explanation": "Response reveals software details via the X-Powered-By header.",
+                "remediation": "Suppress or generalize the X-Powered-By header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "http://localhost/dvwa/",
+            "final_url": "http://localhost/dvwa/login.php",
+            "status": "ok",
+            "total_cookies": 2,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "security",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "PHPSESSID",
+                "httponly": true,
+                "secure": false,
+                "samesite": "Strict",
+                "path": "/",
+                "severity": "low",
+                "issues": [
+                  "Missing Secure flag (target served over plain HTTP)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          },
+          "https_enforcement": {
+            "tool": "HTTPS Enforcement",
+            "status": "ok",
+            "enforced": false,
+            "detail": "Plain HTTP responded with 200 without redirecting to HTTPS."
+          },
+          "directory_listing": {
+            "tool": "Directory Listing Exposure",
+            "status": "ok",
+            "exposed_count": 1,
+            "exposed_paths": [
+              {
+                "path": "/images/",
+                "url": "http://localhost/dvwa/images/",
+                "status_code": 200,
+                "exposed": true
+              }
+            ]
+          }
+        },
+        "scan_id": 3
+      }
+    },
+    {
+      "id": 15,
+      "assessment_type": "domain",
+      "domain": "heraldcollege.edu.np",
+      "scanned_at": "2026-12-19 14:20:00 UTC",
+      "duration_ms": 2430,
+      "expiry_state": "Unavailable",
+      "dns_records_count": 17,
+      "subdomains_count": 2,
+      "ip_addresses_count": 4,
+      "findings_high": 0,
+      "findings_medium": 0,
+      "report": {
+        "domain": "heraldcollege.edu.np",
+        "scanned_at": "2026-12-19 14:20:00 UTC",
+        "duration_ms": 2430,
+        "summary": {
+          "tools_completed": 3,
+          "tools_total": 4,
+          "expiry_state": "Unavailable",
+          "days_until_expiry": null,
+          "dns_records_count": 17,
+          "subdomains_count": 2,
+          "ip_addresses_count": 4
+        },
+        "findings": [
+          {
+            "severity": "info",
+            "category": "WHOIS",
+            "title": "WHOIS details unavailable or redacted",
+            "detail": "WHOIS lookup failed: Whois command returned no output"
+          },
+          {
+            "severity": "ok",
+            "category": "DNS",
+            "title": "SPF record present",
+            "detail": "Domain publishes a v=spf1 sender policy in DNS TXT."
+          },
+          {
+            "severity": "info",
+            "category": "Subdomains",
+            "title": "2 subdomain(s) discovered",
+            "detail": "2 currently resolve to an IPv4 address."
+          }
+        ],
+        "tools": {
+          "domain_info": {
+            "tool": "Domain Information & Expiry",
+            "technology": "python-whois",
+            "domain": "heraldcollege.edu.np",
+            "status": "unavailable",
+            "error": "WHOIS lookup failed: Whois command returned no output",
+            "data": null
+          },
+          "dns_records": {
+            "tool": "DNS Record Checker",
+            "technology": "dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "total_records": 17,
+            "records": {
+              "A": {
+                "status": "found",
+                "count": 2,
+                "ttl": 6,
+                "records": [
+                  "104.21.14.95",
+                  "172.67.158.153"
+                ],
+                "message": "2 record(s) found"
+              },
+              "AAAA": {
+                "status": "found",
+                "count": 2,
+                "ttl": 210,
+                "records": [
+                  "2606:4700:3032::ac43:9e99",
+                  "2606:4700:3036::6815:e5f"
+                ],
+                "message": "2 record(s) found"
+              },
+              "MX": {
+                "status": "found",
+                "count": 5,
+                "ttl": 300,
+                "records": [
+                  "1 aspmx.l.google.com",
+                  "10 alt3.aspmx.l.google.com",
+                  "10 alt4.aspmx.l.google.com",
+                  "5 alt1.aspmx.l.google.com",
+                  "5 alt2.aspmx.l.google.com"
+                ],
+                "message": "5 record(s) found"
+              },
+              "TXT": {
+                "status": "found",
+                "count": 6,
+                "ttl": 300,
+                "records": [
+                  "MS=15CBF4715310627827D1B87619F0EFE1D4A6F4BD",
+                  "MS=ms68827217",
+                  "MS=ms71720984",
+                  "facebook-domain-verification=ig78zivuq48qg65hlxvefmkjh1mqvp",
+                  "google-site-verification=Lb_VHlm066qaneaZmcEmIW15HQ1YFFM_E6YM5cusaUs",
+                  "v=spf1 include:_spf.google.com include:protection.outlook.com ~all"
+                ],
+                "message": "6 record(s) found"
+              },
+              "NS": {
+                "status": "found",
+                "count": 2,
+                "ttl": 86400,
+                "records": [
+                  "george.ns.cloudflare.com",
+                  "lia.ns.cloudflare.com"
+                ],
+                "message": "2 record(s) found"
+              },
+              "CNAME": {
+                "status": "no_records",
+                "count": 0,
+                "ttl": null,
+                "records": [],
+                "message": "No records found"
+              }
+            }
+          },
+          "subdomains": {
+            "tool": "Subdomain Discovery",
+            "technology": "Subfinder / Sublist3r + crt.sh + dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "total_found": 2,
+            "resolved_count": 2,
+            "engines": [
+              {
+                "engine": "Subfinder",
+                "status": "unavailable",
+                "detail": "subfinder binary not found on PATH"
+              },
+              {
+                "engine": "Sublist3r",
+                "status": "unavailable",
+                "detail": "sublist3r package not installed"
+              },
+              {
+                "engine": "Certificate Transparency (crt.sh)",
+                "status": "unavailable",
+                "detail": "crt.sh returned HTTP 502"
+              },
+              {
+                "engine": "DNS Common Wordlist (dnspython)",
+                "status": "ok",
+                "detail": "Resolved 2 of 35 common prefixes"
+              }
+            ],
+            "subdomains": [
+              {
+                "subdomain": "portal.heraldcollege.edu.np",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "172.67.158.153",
+                  "104.21.14.95"
+                ],
+                "resolves": true
+              },
+              {
+                "subdomain": "www.heraldcollege.edu.np",
+                "sources": [
+                  "dns_wordlist"
+                ],
+                "ips": [
+                  "104.21.14.95",
+                  "172.67.158.153"
+                ],
+                "resolves": true
+              }
+            ]
+          },
+          "ip_resolution": {
+            "tool": "IP Address Resolution",
+            "technology": "socket + dnspython",
+            "domain": "heraldcollege.edu.np",
+            "status": "ok",
+            "ipv4_count": 2,
+            "ipv6_count": 2,
+            "addresses": [
+              {
+                "ip": "172.67.158.153",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "104.21.14.95",
+                "version": "IPv4",
+                "scope": "Public",
+                "sources": [
+                  "socket",
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:3036::6815:e5f",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "dnspython"
+                ],
+                "ptr": null
+              },
+              {
+                "ip": "2606:4700:3032::ac43:9e99",
+                "version": "IPv6",
+                "scope": "Public",
+                "sources": [
+                  "dnspython"
+                ],
+                "ptr": null
+              }
+            ],
+            "socket_summary": {
+              "ipv4": [
+                "172.67.158.153",
+                "104.21.14.95"
+              ],
+              "ipv6": [],
+              "error": null
+            },
+            "dnspython_summary": {
+              "ipv4": [
+                "172.67.158.153",
+                "104.21.14.95"
+              ],
+              "ipv6": [
+                "2606:4700:3036::6815:e5f",
+                "2606:4700:3032::ac43:9e99"
+              ],
+              "errors": []
+            }
+          },
+          "port_scan": {
+            "host": "heraldcollege.edu.np",
+            "engine": "python-socket",
+            "status": "ok",
+            "open_count": 2,
+            "ports": [
+              {
+                "port": 80,
+                "protocol": "tcp",
+                "state": "open",
+                "service": "http",
+                "version": "HTTP"
+              },
+              {
+                "port": 443,
+                "protocol": "tcp",
+                "state": "open",
+                "service": "https",
+                "version": "HTTPS"
+              }
+            ]
+          },
+          "ssl_tls": {
+            "hostname": "heraldcollege.edu.np",
+            "port": 443,
+            "status": "ok",
+            "valid": true,
+            "expiry_state": "Valid",
+            "days_remaining": 75,
+            "tls_version": "TLSv1.3",
+            "supported_versions": [
+              "TLSv1.3",
+              "TLSv1.2"
+            ],
+            "cipher": "TLS_AES_256_GCM_SHA384",
+            "issuer": "Let's Encrypt",
+            "subject": "CN=heraldcollege.edu.np"
+          }
+        },
+        "scan_id": 6
+      }
+    },
+    {
+      "id": 16,
+      "assessment_type": "web",
+      "domain": "https://cloudflare.com/",
+      "scanned_at": "2026-12-23 16:05:00 UTC",
+      "duration_ms": 2934,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 2,
+      "findings_high": 0,
+      "findings_medium": 2,
+      "report": {
+        "assessment_type": "web",
+        "domain": "https://cloudflare.com/",
+        "target_url": "https://cloudflare.com/",
+        "hostname": "cloudflare.com",
+        "resolved_ips": [
+          "104.16.132.229",
+          "104.16.133.229"
+        ],
+        "scanned_at": "2026-12-23 16:05:00 UTC",
+        "duration_ms": 2934,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": true,
+          "headers_present": 6,
+          "headers_missing": 0,
+          "cookies_count": 6,
+          "insecure_cookies_count": 2,
+          "findings_high": 0,
+          "findings_medium": 2,
+          "findings_low": 1
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "Transport",
+            "title": "HTTPS active on target",
+            "detail": "Final response served over HTTPS (https://www.cloudflare.com/)."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '__cf_bm' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '_cf_c' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie '_ga' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie); Missing Secure flag on HTTPS response; Missing SameSite attribute (CSRF risk). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'cfz_google-analytics_v4' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'cfz_adobe' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie 'kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "https://cloudflare.com/",
+            "final_url": "https://www.cloudflare.com/",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": true,
+            "redirect_count": 1,
+            "redirects": [
+              {
+                "status_code": 301,
+                "url": "https://cloudflare.com/"
+              }
+            ],
+            "present_count": 6,
+            "missing_count": 0,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "present",
+                "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com https://static-staging.cloudflareinsights.com https://challenges.cloudflare.com https://*.onetrust.com https://cdn.cookielaw.org https://ot.www.cloudflare.com https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://adservice.google.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://platform.twitter.com https://static.ads-twitter.com https://scripts.demandbase.com https://tag.demandbase.com https://*.6sc.co https://*.qualified.com https://snap.licdn.com https://bat.bing.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net https://www.googleadservices.com https://translate.googleapis.com https://cdn.bizible.com https://js.adsrvr.org https://*.marketo.net https://ads-twitter.com https://analytics.twitter.com https://*.twimg.com https://api.demandbase.com https://scripts.demandbase.com https://tag.demandbase.com https://tag-logger.demandbase.com https://api.company-target.com https://*.6sc.co https://epsilon.6sense.com https://*.qualified.com https://*.ads.linkedin.com https://www.linkedin.com https://bat.bing.com https: wss://*.qualified.com wss://*.registrar.cloudflare.com; frame-src https://*.adsrvr.org https://*.cloudflare.com https://*.videodelivery.net https://*.cloudflarestream.com https://www.googletagmanager.com https://*.qualified.com https://td.doubleclick.net https://bid.g.doubleclick.net https://9309168.fls.doubleclick.net https://9973066.fls.doubleclick.net https://s.company-target.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; worker-src 'self' blob:; child-src 'self' blob:; upgrade-insecure-requests",
+                "severity": "ok",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "present",
+                "value": "SAMEORIGIN",
+                "severity": "ok",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "present",
+                "value": "nosniff",
+                "severity": "ok",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "present",
+                "value": "max-age=31536000; includeSubDomains",
+                "severity": "ok",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "present",
+                "value": "strict-origin-when-cross-origin",
+                "severity": "ok",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "present",
+                "value": "geolocation=(), camera=(), microphone=()",
+                "severity": "ok",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "cloudflare",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "https://cloudflare.com/",
+            "final_url": "https://www.cloudflare.com/",
+            "status": "ok",
+            "total_cookies": 6,
+            "insecure_count": 2,
+            "cookies": [
+              {
+                "name": "__cf_bm",
+                "httponly": true,
+                "secure": true,
+                "samesite": "None",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_cf_c",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_ga",
+                "httponly": false,
+                "secure": false,
+                "samesite": "Not Set",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)",
+                  "Missing Secure flag on HTTPS response",
+                  "Missing SameSite attribute (CSRF risk)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "cfz_google-analytics_v4",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "cfz_adobe",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "kndctr_8AD56F28618A50850A495FB6_AdobeOrg_identity",
+                "httponly": false,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              }
+            ]
+          }
+        },
+        "scan_id": 7
+      }
+    },
+    {
+      "id": 17,
+      "assessment_type": "web",
+      "domain": "https://github.com/",
+      "scanned_at": "2026-12-28 08:45:00 UTC",
+      "duration_ms": 1628,
+      "expiry_state": "HTTP 200",
+      "dns_records_count": 0,
+      "subdomains_count": 0,
+      "ip_addresses_count": 1,
+      "findings_high": 0,
+      "findings_medium": 1,
+      "report": {
+        "assessment_type": "web",
+        "domain": "https://github.com/",
+        "target_url": "https://github.com/",
+        "hostname": "github.com",
+        "resolved_ips": [
+          "57.155.223.240"
+        ],
+        "scanned_at": "2026-12-28 08:45:00 UTC",
+        "duration_ms": 1628,
+        "summary": {
+          "tools_completed": 2,
+          "tools_total": 2,
+          "http_status": 200,
+          "https_active": true,
+          "headers_present": 5,
+          "headers_missing": 1,
+          "cookies_count": 3,
+          "insecure_cookies_count": 1,
+          "findings_high": 0,
+          "findings_medium": 1,
+          "findings_low": 2
+        },
+        "findings": [
+          {
+            "severity": "ok",
+            "category": "Transport",
+            "title": "HTTPS active on target",
+            "detail": "Final response served over HTTPS (https://github.com/)."
+          },
+          {
+            "severity": "low",
+            "category": "Headers",
+            "title": "Permissions-Policy is missing",
+            "detail": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation. Remediation: Configure Permissions-Policy to disable unused browser features."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie '_gh_sess' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          },
+          {
+            "severity": "medium",
+            "category": "Cookies",
+            "title": "Cookie '_octo' missing security attributes",
+            "detail": "Missing HttpOnly flag (readable via document.cookie). Remediation: Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+          },
+          {
+            "severity": "ok",
+            "category": "Cookies",
+            "title": "Cookie 'logged_in' has secure attributes",
+            "detail": "HttpOnly, Secure, and SameSite are configured."
+          }
+        ],
+        "tools": {
+          "security_headers": {
+            "tool": "HTTP Security Headers",
+            "technology": "requests",
+            "target_url": "https://github.com/",
+            "final_url": "https://github.com/",
+            "status": "ok",
+            "http_status": 200,
+            "https_active": true,
+            "redirect_count": 0,
+            "redirects": [],
+            "present_count": 5,
+            "missing_count": 1,
+            "headers": [
+              {
+                "header": "Content-Security-Policy",
+                "status": "present",
+                "value": "default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://*.wps.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com wss://production-copilot-host-westus3.webpubsub.azure.com wss://production-copilot-host-eastasia.webpubsub.azure.com wss://production-copilot-host-austriaeast.webpubsub.azure.com api.github.com/cmc_internal/api/ edge.fullstory.com rs.fullstory.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com www.youtube-nocookie.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com images.ctfassets.net/8aevphvgewt8/; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com assets.ctfassets.net/8aevphvgewt8/ videos.ctfassets.net/8aevphvgewt8/; script-src github.githubassets.com 'sha256-+GyWTppwx1Z6N80ATXyHRHVc8ohir1rSYt/+DJPqs6w='; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/",
+                "severity": "ok",
+                "explanation": "Restricts scripts, styles, and resources the browser may load, reducing XSS impact.",
+                "remediation": "Define a strict Content-Security-Policy header (e.g., default-src 'self')."
+              },
+              {
+                "header": "X-Frame-Options",
+                "status": "present",
+                "value": "deny",
+                "severity": "ok",
+                "explanation": "Prevents the page from being embedded in external iframes (clickjacking protection).",
+                "remediation": "Set X-Frame-Options to DENY or SAMEORIGIN (or use CSP frame-ancestors)."
+              },
+              {
+                "header": "X-Content-Type-Options",
+                "status": "present",
+                "value": "nosniff",
+                "severity": "ok",
+                "explanation": "Prevents browsers from MIME-sniffing responses away from the declared Content-Type.",
+                "remediation": "Set X-Content-Type-Options: nosniff."
+              },
+              {
+                "header": "Strict-Transport-Security",
+                "status": "present",
+                "value": "max-age=31536000; includeSubdomains; preload",
+                "severity": "ok",
+                "explanation": "Instructs browsers to only communicate with the site over HTTPS (HSTS).",
+                "remediation": "Serve the site over HTTPS and add Strict-Transport-Security: max-age=31536000; includeSubDomains."
+              },
+              {
+                "header": "Referrer-Policy",
+                "status": "present",
+                "value": "origin-when-cross-origin, strict-origin-when-cross-origin",
+                "severity": "ok",
+                "explanation": "Controls how much URL/referrer information is leaked when navigating to other sites.",
+                "remediation": "Set Referrer-Policy: strict-origin-when-cross-origin or no-referrer."
+              },
+              {
+                "header": "Permissions-Policy",
+                "status": "missing",
+                "value": "Not Present",
+                "severity": "low",
+                "explanation": "Restricts access to sensitive browser APIs such as camera, microphone, and geolocation.",
+                "remediation": "Configure Permissions-Policy to disable unused browser features."
+              }
+            ],
+            "disclosures": [
+              {
+                "header": "Server",
+                "value": "github.com",
+                "severity": "low",
+                "explanation": "Response reveals software details via the Server header.",
+                "remediation": "Suppress or generalize the Server header in web server configuration."
+              }
+            ]
+          },
+          "cookie_security": {
+            "tool": "Cookie Security Assessment",
+            "technology": "requests",
+            "target_url": "https://github.com/",
+            "final_url": "https://github.com/",
+            "status": "ok",
+            "total_cookies": 3,
+            "insecure_count": 1,
+            "cookies": [
+              {
+                "name": "_gh_sess",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              },
+              {
+                "name": "_octo",
+                "httponly": false,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "medium",
+                "issues": [
+                  "Missing HttpOnly flag (readable via document.cookie)"
+                ],
+                "remediation": "Set HttpOnly, Secure (over HTTPS), and SameSite=Lax or Strict on sensitive cookies."
+              },
+              {
+                "name": "logged_in",
+                "httponly": true,
+                "secure": true,
+                "samesite": "Lax",
+                "path": "/",
+                "severity": "ok",
+                "issues": [],
+                "remediation": "Cookie attributes follow security best practices."
+              }
+            ]
+          }
+        },
+        "scan_id": 8
+      }
+    }
+  ]
+}
